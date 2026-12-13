@@ -1,7 +1,7 @@
 /* Service worker : permet d'utiliser l'application hors ligne.
    Tous les chemins sont relatifs : ça marche sous https://user.github.io/depot/.
    Après chaque déploiement, incrémente VERSION pour forcer la mise à jour du cache. */
-const VERSION = "v6";
+const VERSION = "v7";
 const CACHE = "flashcards-" + VERSION;
 const PRECACHE = [
   "./",
