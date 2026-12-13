@@ -65,12 +65,13 @@ function buildCats(){const cs=cats=[...new Set(all.map(c=>c.c).filter(Boolean))]
  if(!cs.includes(cat))cat="";$("catw").hidden=cs.length<2;
  $("cat").innerHTML='<option value="">Toutes les catégories ('+all.length+')</option>'+cs.map(c=>'<option value="'+esc(c)+'"'+(c===cat?" selected":"")+'>'+esc(c)+' ('+all.filter(x=>x.c===c).length+')</option>').join("")}
 function start(list){hist=[];combo=0;if(mast){M.load(curDeck.title);mCur=null;deck=[mNext()]}else deck=mix(list||pool());i=0;found=0;missed=[];$("result").hidden=true;$("result").classList.remove("win");$("again").innerHTML=ic("redo")+"Recommencer";document.body.classList.remove("done");scene.style.display="";$("flip").disabled=false;if(mast&&M.pct(pool())===100){mWin(false);return}show()}
-/* réduit la taille du texte jusqu'à ce qu'il tienne dans la carte ; sinon la zone défile */
-function fitText(){for(const f of card.querySelectorAll(".fit")){const t=f.firstElementChild;t.style.fontSize="";t.classList.remove("sm");f.scrollTop=0;
- let s=parseFloat(getComputedStyle(t).fontSize);const min=15;
- while(f.scrollHeight>f.clientHeight+3&&s>min){s=Math.max(min,s*.9);t.style.fontSize=s+"px";t.classList.toggle("sm",s<22)}
- const more=f.scrollHeight>f.clientHeight+3;f.classList.toggle("more",more);f.classList.remove("end")}}
-card.addEventListener("scroll",e=>{const f=e.target;if(f.classList&&f.classList.contains("fit"))f.classList.toggle("end",f.scrollTop+f.clientHeight>=f.scrollHeight-2)},true);
+/* texte long : on réduit un peu la taille (jamais en dessous d'un seuil lisible), puis la zone défile dans la carte */
+const fade=f=>{const more=f.scrollHeight>f.clientHeight+3;f.classList.toggle("up",more&&f.scrollTop>2);f.classList.toggle("down",more&&f.scrollTop+f.clientHeight<f.scrollHeight-2)};
+function fitText(){for(const f of card.querySelectorAll(".fit")){const t=f.firstElementChild;t.style.fontSize="";t.classList.remove("sm");f.classList.remove("scroll");f.scrollTop=0;
+ let s=parseFloat(getComputedStyle(t).fontSize);const min=Math.max(20,Math.round(s*.7));
+ while(f.scrollHeight>f.clientHeight+3&&s>min){s=Math.max(min,s*.92);t.style.fontSize=s+"px";t.classList.toggle("sm",s<26)}
+ f.classList.toggle("scroll",f.scrollHeight>f.clientHeight+3);fade(f)}}
+card.addEventListener("scroll",e=>{const f=e.target;if(f.classList&&f.classList.contains("fit"))fade(f)},true);
 let fitW=0,fitH=0;new ResizeObserver(([e])=>{const{width:w,height:h}=e.contentRect;if(Math.abs(w-fitW)>1||Math.abs(h-fitH)>1){fitW=w;fitH=h;fitText()}}).observe(scene);
 document.fonts&&document.fonts.ready.then(fitText);
 function show(){const d=deck[i];card.style.transition="none";card.classList.remove("flip");void card.offsetWidth;card.style.transition="";
@@ -117,7 +118,7 @@ function finish(){scene.style.display="none";$("ansRow").hidden=true;$("fb").tex
  $("showMiss").style.display=$("redo").style.display=missed.length?"":"none";
  document.body.classList.add("done");$("result").hidden=false;$("result").scrollIntoView({block:"nearest"});$("again").focus({preventScroll:true})}
 /* glisser : 1:1 sous le doigt, puis décision à la distance OU à la vitesse */
-scene.addEventListener("pointerdown",e=>{if(busy||e.button>0)return;drag={x:e.clientX,dx:0,t:e.timeStamp,px:e.clientX,v:0};scene.setPointerCapture(e.pointerId);scene.style.transition="none"});
+scene.addEventListener("pointerdown",e=>{if(busy||e.button>0)return;const sb=e.target.closest&&e.target.closest(".fit");if(sb&&e.pointerType==="mouse"&&e.clientX>sb.getBoundingClientRect().left+sb.clientWidth)return;drag={x:e.clientX,dx:0,t:e.timeStamp,px:e.clientX,v:0};scene.setPointerCapture(e.pointerId);scene.style.transition="none"});
 scene.addEventListener("pointermove",e=>{if(!drag)return;const dx=drag.dx=e.clientX-drag.x,dt=e.timeStamp-drag.t;
  if(dt>0){drag.v=.8*((e.clientX-drag.px)/dt)+.2*drag.v;drag.px=e.clientX;drag.t=e.timeStamp}
  scene.style.transform="translateX("+dx+"px) rotate("+dx/28+"deg)";
