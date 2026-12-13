@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-13T17:00:00Z",
+  "title": "Design System: Flashcards",
+  "extensions": {
+    "colorMeta": {
+      "electric-violet": {
+        "role": "primary",
+        "displayName": "Violet électrique",
+        "canonical": "#6e4bf5",
+        "tonalRamp": [
+          "#1d1147",
+          "#2e1c75",
+          "#4527c4",
+          "#6e4bf5",
+          "#8d72ff",
+          "#b3a2ff",
+          "#d4c8ff",
+          "#efeaff"
+        ]
+      },
+      "streak-yellow": {
+        "role": "secondary",
+        "displayName": "Jaune série",
+        "canonical": "#ffb020",
+        "tonalRamp": [
+          "#3a2c12",
+          "#6b4a00",
+          "#c26f00",
+          "#ffb020",
+          "#ffc552",
+          "#ffd88a",
+          "#ffe9bf",
+          "#fff3d6"
+        ]
+      },
+      "found-green": {
+        "role": "state",
+        "displayName": "Vert trouvé",
+        "canonical": "#1fa855",
+        "tonalRamp": [
+          "#0d2e1a",
+          "#16301f",
+          "#158a43",
+          "#1fa855",
+          "#2bc46a",
+          "#5ee38f",
+          "#a6e6be",
+          "#e3f8ea"
+        ]
+      },
+      "missed-red": {
+        "role": "state",
+        "displayName": "Rouge pas trouvé",
+        "canonical": "#e5484d",
+        "tonalRamp": [
+          "#3a1b22",
+          "#6b2a35",
+          "#cf3036",
+          "#e5484d",
+          "#ff5a5f",
+          "#ff8a8d",
+          "#ffc2c2",
+          "#ffe9e9"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "title": {
+        "displayName": "title",
+        "purpose": "Titre du paquet et des fenêtres."
+      },
+      "card-word": {
+        "displayName": "card-word",
+        "purpose": "Le mot de la carte."
+      },
+      "button": {
+        "displayName": "button",
+        "purpose": "Boutons et segments, en majuscules."
+      },
+      "body": {
+        "displayName": "body",
+        "purpose": "Textes d'aide."
+      },
+      "label": {
+        "displayName": "label",
+        "purpose": "Pastilles de catégorie, FR / EN, tuiles."
+      }
+    },
+    "shadows": [
+      {
+        "name": "ledge-button",
+        "value": "0 4px 0 <couleur de bordure>",
+        "purpose": "Tranche des boutons, qui disparaît à l'appui."
+      },
+      {
+        "name": "ledge-card",
+        "value": "0 6px 0 var(--line)",
+        "purpose": "Tranche de la carte."
+      },
+      {
+        "name": "ledge-dialog",
+        "value": "0 8px 0 var(--line)",
+        "purpose": "Fenêtres sur ordinateur."
+      }
+    ],
+    "motion": [
+      {
+        "name": "press",
+        "value": "transform .08s",
+        "purpose": "Bouton qui s'enfonce."
+      },
+      {
+        "name": "pop",
+        "value": "cubic-bezier(.3,1.5,.5,1)",
+        "purpose": "Apparitions, progression, flamme."
+      },
+      {
+        "name": "card-flip",
+        "value": "transform .55s cubic-bezier(.3,1.25,.45,1)",
+        "purpose": "Retournement avec léger rebond."
+      },
+      {
+        "name": "sheet",
+        "value": "cubic-bezier(.32,.72,0,1) 500ms",
+        "purpose": "Fenêtres qui montent du bas sur téléphone."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "560px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Bouton principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Retourner, Enregistrer, Valider.",
+      "html": "<button class=\"ds-btn-primary\">Retourner</button>",
+      "css": ".ds-btn-primary{height:54px;padding:0 22px;border:2px solid #4f2fd1;border-radius:16px;background:#6e4bf5;color:#fff;font:800 15px Nunito,system-ui,sans-serif;letter-spacing:.03em;text-transform:uppercase;box-shadow:0 4px 0 #4f2fd1;cursor:pointer;transition:transform .08s,box-shadow .08s}.ds-btn-primary:hover{filter:brightness(1.05)}.ds-btn-primary:active{transform:translateY(4px);box-shadow:0 0 0 #4f2fd1}.ds-btn-primary:focus-visible{outline:3px solid #6e4bf5;outline-offset:3px}"
+    },
+    {
+      "name": "Bouton Trouvé",
+      "kind": "button",
+      "refersTo": "button-found",
+      "description": "Réponse juste.",
+      "html": "<button class=\"ds-btn-found\">Trouvé</button>",
+      "css": ".ds-btn-found{height:54px;padding:0 22px;border:2px solid #a6e6be;border-radius:16px;background:#e3f8ea;color:#158a43;font:800 15px Nunito,system-ui,sans-serif;text-transform:uppercase;box-shadow:0 4px 0 #a6e6be;cursor:pointer}.ds-btn-found:hover{filter:brightness(1.03)}.ds-btn-found:active{transform:translateY(4px);box-shadow:none}.ds-btn-found:focus-visible{outline:3px solid #6e4bf5;outline-offset:3px}"
+    },
+    {
+      "name": "Segment",
+      "kind": "nav",
+      "refersTo": "segment-on",
+      "description": "Modes de révision.",
+      "html": "<div class=\"ds-seg\"><button class=\"on\">Libre</button><button>Apprentissage</button><button>Maîtrise</button></div>",
+      "css": ".ds-seg{display:flex;gap:6px;width:380px}.ds-seg button{flex:1;height:42px;border:2px solid #e6e2ef;border-radius:14px;background:#fff;color:#7a7590;font:800 12px Nunito,system-ui,sans-serif;text-transform:uppercase;box-shadow:0 3px 0 #e6e2ef;cursor:pointer}.ds-seg button:hover{background:#f5f3fa}.ds-seg button:active{transform:translateY(3px);box-shadow:none}.ds-seg button.on{background:#efeaff;color:#5b37ea;border-color:#d4c8ff;box-shadow:0 3px 0 #d4c8ff}.ds-seg button:focus-visible{outline:3px solid #6e4bf5;outline-offset:2px}"
+    },
+    {
+      "name": "Carte",
+      "kind": "card",
+      "refersTo": "flashcard",
+      "description": "La flashcard à tranche.",
+      "html": "<div class=\"ds-card\"><span class=\"ds-tag\">Hacking</span><div class=\"ds-word\">espionner</div></div>",
+      "css": ".ds-card{position:relative;width:340px;height:210px;display:grid;place-items:center;border:2px solid #e6e2ef;border-radius:26px;background:#fff;box-shadow:0 6px 0 #e6e2ef}.ds-card:hover{border-color:#d4c8ff;box-shadow:0 6px 0 #d4c8ff}.ds-tag{position:absolute;top:16px;left:16px;padding:6px 11px;border-radius:10px;background:#efeaff;color:#6e4bf5;font:900 12px Nunito,sans-serif;letter-spacing:.04em;text-transform:uppercase}.ds-word{font:900 34px/1.18 Nunito,sans-serif;color:#2b2838}"
+    },
+    {
+      "name": "Pastille",
+      "kind": "chip",
+      "refersTo": "chip-on",
+      "description": "Option activable.",
+      "html": "<button class=\"ds-chip on\">Réponse au clavier</button>",
+      "css": ".ds-chip{height:36px;padding:0 14px;border:2px solid #e6e2ef;border-radius:999px;background:#fff;color:#2b2838;font:800 13px Nunito,sans-serif;cursor:pointer}.ds-chip:hover{background:#f5f3fa}.ds-chip.on{background:#efeaff;color:#5b37ea;border-color:#d4c8ff}.ds-chip:focus-visible{outline:3px solid #6e4bf5;outline-offset:2px}"
+    },
+    {
+      "name": "Champ",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Saisie et réponse tapée.",
+      "html": "<input class=\"ds-field\" placeholder=\"Traduction en anglais…\">",
+      "css": ".ds-field{width:300px;height:52px;padding:0 18px;border:2px solid #e6e2ef;border-radius:16px;background:#f5f3fa;color:#2b2838;font:800 17px Nunito,sans-serif}.ds-field:hover{border-color:#d9d4e6}.ds-field:focus{outline:none;border-color:#6e4bf5;background:#fff}"
+    }
+  ],
+  "narrative": {
+    "northStar": "La révision qui se joue",
+    "overview": "Flashcards doit se reconnaître au premier coup d'œil. Réviser ressemble à une partie : des boutons épais qu'on enfonce comme des touches, une typo ronde et grasse, des couleurs franches, et une mascotte, une petite flashcard avec des yeux, qui réagit à ce que tu fais. C'est le genre des applis d'apprentissage ludiques, que l'utilisateur a demandé. L'identité reste propre : violet électrique, pas de hibou, pas de vert de marque.\n\nLa mascotte est l'emblème : elle est sur l'icône de l'appli, dans l'en-tête, sur l'écran de fin, et elle s'inquiète quand tu veux tout effacer. Le reste de l'écran reste un outil qu'on utilise au pouce : la carte au centre, trois boutons en bas.",
+    "keyCharacteristics": [
+      "Tout ce qu'on touche a une tranche (3 à 6 px) et s'enfonce quand on appuie.",
+      "Violet électrique pour agir ; vert et rouge en lavis pour trouvé / pas trouvé ; jaune pour la série et les notes.",
+      "Nunito de 700 à 900 ; majuscules espacées sur les boutons et les segments.",
+      "Une couleur par catégorie sur la pastille de la carte.",
+      "La mascotte change d'expression : contente, ravie, bof, inquiète, paniquée."
+    ],
+    "rules": [
+      {
+        "name": "The Violet Acts Rule",
+        "body": "Le violet plein ne sert qu'à l'action principale et à la progression. Un état sélectionné utilise le lavis violet, jamais le plein.",
+        "section": "colors"
+      },
+      {
+        "name": "The Verdict Colors Rule",
+        "body": "Le vert et le rouge ne veulent dire que trouvé / pas trouvé (et l'action d'effacer pour le rouge).",
+        "section": "colors"
+      },
+      {
+        "name": "The Chunky Type Rule",
+        "body": "Rien en dessous de 700. La légèreté vient des formes rondes, pas de la graisse.",
+        "section": "typography"
+      },
+      {
+        "name": "The Press Rule",
+        "body": "Tout ce qui a une tranche peut s'enfoncer, et seul ce qui s'enfonce a une tranche.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do donner une tranche à tout ce qu'on peut presser, et la faire disparaître à l'appui.",
+      "Do utiliser la mascotte aux moments qui comptent (fin, victoire, remise à zéro) et comme emblème.",
+      "Do garder Nunito à 700 et plus, et les boutons en majuscules espacées.",
+      "Do réserver le vert et le rouge à trouvé / pas trouvé.",
+      "Do garder tous les gestes au pouce : cibles de 44 px au moins."
+    ],
+    "donts": [
+      "Don't copier une autre appli : ni son personnage, ni sa couleur de marque, ni sa police.",
+      "Don't utiliser d'ombres floues pour la profondeur : seulement des tranches pleines.",
+      "Don't dessiner des icônes avec des emoji ou des caractères Unicode : SVG en trait de 2,6 px.",
+      "Don't remettre un sélecteur de thèmes : clair et sombre seulement.",
+      "Don't mettre de sur-titre au-dessus d'un titre."
+    ]
+  }
+}
