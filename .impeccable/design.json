@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-13T12:00:00Z",
+  "title": "Design System: Flashcards",
+  "extensions": {
+    "colorMeta": {
+      "stylo-blue": { "role": "primary", "displayName": "Bleu stylo", "canonical": "#2b6be6", "tonalRamp": ["#0f2350", "#163578", "#1f4aa6", "#2b6be6", "#5b8ef0", "#8fb2f5", "#c3d6fa", "#e7efff"] },
+      "found-green": { "role": "state", "displayName": "Vert trouvé", "canonical": "#1d8a4b", "tonalRamp": ["#0b2e19", "#114526", "#176635", "#1d8a4b", "#35c072", "#79d7a1", "#b7ebcd", "#e3f4ea"] },
+      "missed-red": { "role": "state", "displayName": "Rouge pas trouvé", "canonical": "#d6343a", "tonalRamp": ["#3a0e10", "#5e1619", "#962226", "#d6343a", "#ff5f63", "#ff9396", "#ffc6c7", "#fde8e8"] },
+      "ground": { "role": "neutral", "displayName": "Fond gris système", "canonical": "#f2f2f6", "tonalRamp": ["#111113", "#1d1d21", "#34343a", "#6b6b73", "#9d9da7", "#dcdce2", "#e6e6eb", "#f2f2f6"] }
+    },
+    "typographyMeta": {
+      "title": { "displayName": "Titre", "purpose": "Titre du paquet dans l'en-tête et des feuilles." },
+      "card-word": { "displayName": "Mot de la carte", "purpose": "Le recto ou le verso de la carte, rien d'autre." },
+      "body": { "displayName": "Texte", "purpose": "Aide et contenus des feuilles." },
+      "label": { "displayName": "Étiquette", "purpose": "Compteur, catégories, pastilles, segments." },
+      "key": { "displayName": "Touche", "purpose": "Touches du clavier dans l'aide uniquement." }
+    },
+    "shadows": [
+      { "name": "rest", "value": "0 1px 2px rgba(22,22,34,.06), 0 10px 28px -10px rgba(22,22,34,.18)", "purpose": "Cartes et écran de fin." },
+      { "name": "lift", "value": "0 2px 4px rgba(22,22,34,.06), 0 22px 44px -14px rgba(22,22,34,.28)", "purpose": "Feuilles et dialogues." }
+    ],
+    "motion": [
+      { "name": "ease-standard", "value": "cubic-bezier(.2,.8,.2,1)", "purpose": "Transitions d'état, 150–300 ms." },
+      { "name": "card-flip", "value": "transform .5s cubic-bezier(.2,.75,.2,1)", "purpose": "Retournement de la carte." },
+      { "name": "snap-back", "value": "transform .32s cubic-bezier(.2,1.25,.4,1)", "purpose": "Retour de la carte quand le glissement ne suffit pas." },
+      { "name": "sheet", "value": "cubic-bezier(.32,.72,0,1) 500ms", "purpose": "Feuilles qui montent du bas sur téléphone." }
+    ],
+    "breakpoints": [{ "name": "phone", "value": "560px" }]
+  },
+  "components": [
+    { "name": "Bouton principal", "kind": "button", "refersTo": "button-primary", "description": "Retourner, Enregistrer, Valider.",
+      "html": "<button class=\"ds-btn-primary\">Retourner</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 18px;border:0;border-radius:14px;background:#2b6be6;color:#fff;font:600 15px system-ui,sans-serif;cursor:pointer;transition:transform .16s cubic-bezier(.2,.8,.2,1),background-color .16s}.ds-btn-primary:hover{background:#2660cf}.ds-btn-primary:active{transform:scale(.97)}.ds-btn-primary:focus-visible{outline:2px solid #2b6be6;outline-offset:2px}" },
+    { "name": "Bouton secondaire", "kind": "button", "refersTo": "button-secondary", "description": "Précédente, Suivante, Coller.",
+      "html": "<button class=\"ds-btn\">Suivante</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 18px;border:0;border-radius:14px;background:#fff;color:#1c1c1f;box-shadow:0 0 0 1px #dcdce2 inset;font:600 15px system-ui,sans-serif;cursor:pointer}.ds-btn:hover{box-shadow:0 0 0 1px rgba(28,28,31,.22) inset}.ds-btn:active{transform:scale(.97)}.ds-btn:focus-visible{outline:2px solid #2b6be6;outline-offset:2px}" },
+    { "name": "Bouton Trouvé", "kind": "button", "refersTo": "button-found", "description": "Réponse juste en mode apprentissage ou maîtrise.",
+      "html": "<button class=\"ds-btn-found\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12.5l5 5L20 6.5\"/></svg>Trouvé</button>",
+      "css": ".ds-btn-found{display:inline-flex;align-items:center;gap:8px;height:50px;padding:0 18px;border:0;border-radius:14px;background:#e3f4ea;color:#1d8a4b;font:600 15px system-ui,sans-serif;cursor:pointer}.ds-btn-found:hover{background:#d0ecdb}.ds-btn-found:active{transform:scale(.97)}.ds-btn-found:focus-visible{outline:2px solid #2b6be6;outline-offset:2px}" },
+    { "name": "Contrôle segmenté", "kind": "nav", "refersTo": "segmented", "description": "Modes de révision et onglets.",
+      "html": "<div class=\"ds-seg\"><button class=\"on\">Libre</button><button>Apprentissage</button><button>Maîtrise</button></div>",
+      "css": ".ds-seg{display:flex;padding:2px;border-radius:11px;background:#e6e6eb;width:360px}.ds-seg button{flex:1;height:34px;border:0;border-radius:9px;background:transparent;color:#6b6b73;font:600 13px system-ui,sans-serif;cursor:pointer}.ds-seg button:hover{color:#1c1c1f}.ds-seg button.on{background:#fff;color:#1c1c1f;box-shadow:0 1px 3px rgba(0,0,0,.12)}.ds-seg button:focus-visible{outline:2px solid #2b6be6;outline-offset:1px}" },
+    { "name": "Pastille", "kind": "chip", "refersTo": "chip-on", "description": "Option activable (Réponse au clavier).",
+      "html": "<button class=\"ds-chip on\">Réponse au clavier</button>",
+      "css": ".ds-chip{height:34px;padding:0 13px;border:0;border-radius:999px;background:#fff;color:#1c1c1f;box-shadow:0 0 0 1px #dcdce2 inset;font:500 13px system-ui,sans-serif;cursor:pointer}.ds-chip:hover{box-shadow:0 0 0 1px rgba(28,28,31,.22) inset}.ds-chip.on{background:#e7efff;color:#2259c8;box-shadow:0 0 0 1px rgba(43,107,230,.35) inset}.ds-chip:focus-visible{outline:2px solid #2b6be6;outline-offset:2px}" },
+    { "name": "Carte", "kind": "card", "refersTo": "flashcard", "description": "La flashcard, avec la pile du paquet dessous.",
+      "html": "<div class=\"ds-deck\"><div class=\"ds-card\"><span class=\"ds-tag\">Hacking</span><span class=\"ds-lang\">FR</span><div class=\"ds-word\">espionner</div></div></div>",
+      "css": ".ds-deck{position:relative;width:340px;height:220px;padding-bottom:14px;isolation:isolate}.ds-deck::before{content:\"\";position:absolute;inset:0 0 14px;border-radius:20px;background:#f8f8fa;box-shadow:0 1px 2px rgba(22,22,34,.06),0 10px 28px -10px rgba(22,22,34,.18);transform-origin:50% 100%;transform:translateY(7px) scale(.955)}.ds-card{position:relative;height:100%;display:grid;place-items:center;border-radius:20px;background:#fff;box-shadow:0 1px 2px rgba(22,22,34,.06),0 10px 28px -10px rgba(22,22,34,.18)}.ds-card:hover{box-shadow:0 2px 4px rgba(22,22,34,.06),0 22px 44px -14px rgba(22,22,34,.28)}.ds-tag{position:absolute;top:18px;left:20px;color:#6b6b73;font:500 13px system-ui,sans-serif}.ds-lang{position:absolute;top:14px;right:16px;padding:5px 9px;border-radius:7px;background:#f2f2f6;color:#6b6b73;font:700 11px system-ui,sans-serif;letter-spacing:.06em}.ds-word{font:600 32px/1.22 system-ui,sans-serif;letter-spacing:-.015em;color:#1c1c1f}" },
+    { "name": "Champ", "kind": "input", "refersTo": "field", "description": "Saisie dans les feuilles et réponse tapée.",
+      "html": "<input class=\"ds-field\" placeholder=\"Nom du paquet\">",
+      "css": ".ds-field{width:300px;height:46px;padding:0 14px;border:0;border-radius:12px;background:#f2f2f6;color:#1c1c1f;font:500 15px system-ui,sans-serif}.ds-field::placeholder{color:#6b6b73}.ds-field:hover{background:#ececf1}.ds-field:focus-visible,.ds-field:focus{outline:none;background:#fff;box-shadow:0 0 0 1.5px #2b6be6 inset,0 0 0 4px rgba(43,107,230,.16)}" }
+  ],
+  "narrative": {
+    "northStar": "L'outil qu'on connaît déjà",
+    "overview": "Flashcards ressemble à ce qu'une appli de flashcards doit être : une carte, un geste, trois boutons. Le choix est assumé (« L'habituel », celui de l'utilisateur) : la main sait où tout se trouve avant même que l'œil ne remarque le style. L'ambition se joue dans la finition, au niveau de Things 3 : espacements justes, mouvements courts, chaque état soigné.\n\nRien ne doit faire scolaire ou austère, ni « appli tech » froide, ni chargé : ce sont les trois refus confirmés par l'utilisateur. La chaleur vient de la précision et du mouvement, jamais du décor.",
+    "keyCharacteristics": [
+      "Police du téléphone (SF sur iPhone), une seule famille, aucune police téléchargée.",
+      "Un seul bleu pour agir ; le vert et le rouge réservés à trouvé / pas trouvé.",
+      "Cartes blanches à coins de 20 px, ombre courte et douce ; le paquet dépasse sous la carte.",
+      "Contrôles natifs : contrôle segmenté, pastilles, feuilles qui montent du bas.",
+      "Clair et sombre, qui suivent le téléphone ; un bouton permet de forcer l'un ou l'autre."
+    ],
+    "rules": [
+      { "name": "The One Blue Rule", "body": "Le bleu ne sert qu'à agir ou à montrer la sélection. Jamais en décor.", "section": "colors" },
+      { "name": "The Verdict Colors Rule", "body": "Le vert et le rouge ne veulent dire que trouvé / pas trouvé (et l'action destructive pour le rouge). Aucun autre usage.", "section": "colors" },
+      { "name": "The One Family Rule", "body": "Une seule famille partout. Pas de serif d'affichage, pas de police « de caractère ».", "section": "typography" },
+      { "name": "The Deck Rule", "body": "Sous la carte, deux cartes du paquet dépassent (7 px puis 14 px, plus étroites et plus proches du fond). Elles disparaissent quand il ne reste qu'une ou deux cartes.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do garder une seule famille de police, celle du système.",
+      "Do réserver le bleu #2b6be6 aux actions et à la sélection.",
+      "Do utiliser le vert et le rouge uniquement pour trouvé / pas trouvé (le rouge aussi pour effacer).",
+      "Do garder tous les gestes au pouce : cibles de 44 px au moins, et la rangée ✗ / Retourner / ✓ en bas.",
+      "Do limiter les transitions à 150–300 ms ; seul le retournement de carte va jusqu'à 0.5 s."
+    ],
+    "donts": [
+      "Don't remettre un sélecteur de thèmes ou d'autres palettes : l'identité se décline seulement en clair et en sombre.",
+      "Don't ajouter de décor dans la carte (pointillés, textures, dégradés).",
+      "Don't utiliser de serif d'affichage ni de police « de personnalité ».",
+      "Don't dessiner des icônes avec des caractères Unicode ou des emoji : SVG en trait de 2 px.",
+      "Don't mettre de sur-titre au-dessus d'un titre."
+    ]
+  }
+}
