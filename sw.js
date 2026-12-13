@@ -1,7 +1,7 @@
 /* Service worker : permet d'utiliser l'application hors ligne.
    Tous les chemins sont relatifs : ça marche sous https://user.github.io/depot/.
    Après chaque déploiement, incrémente VERSION pour forcer la mise à jour du cache. */
-const VERSION = "v4";
+const VERSION = "v6";
 const CACHE = "flashcards-" + VERSION;
 const PRECACHE = [
   "./",
@@ -28,7 +28,9 @@ const PRECACHE = [
   "icons/icon-512.png",
   "icons/maskable-512.png",
   "icons/apple-touch-icon.png",
-  "icons/favicon-32.png"
+  "icons/favicon-32.png",
+  "icons/favicon.svg",
+  "favicon.ico"
 ];
 
 self.addEventListener("install", e => {

@@ -1,4 +1,4 @@
-# Flashcards – Whistleblowers : Friends or Foes ?
+# El Perfecto Flashcardo
 
 Site statique (aucune compilation) : HTML + JS + polices en local, fonctionne hors ligne (PWA).
 
