@@ -1,7 +1,7 @@
 /* Service worker : permet d'utiliser l'application hors ligne.
    Tous les chemins sont relatifs : ça marche sous https://user.github.io/depot/.
-   Après chaque déploiement, incrémente VERSION pour forcer la mise à jour du cache. */
-const VERSION = "v8";
+   Le déploiement (GitHub Actions) remplace VERSION par le commit et versionne les adresses CSS/JS. */
+const VERSION = "v9";
 const CACHE = "flashcards-" + VERSION;
 const PRECACHE = [
   "./",
@@ -40,11 +40,16 @@ self.addEventListener("install", e => {
 });
 
 self.addEventListener("activate", e => {
-  e.waitUntil(
-    caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k.startsWith("flashcards-") && k !== CACHE).map(k => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
+  const done = caches.keys().then(keys => {
+    const old = keys.filter(k => k.startsWith("flashcards-") && k !== CACHE);
+    return Promise.all(old.map(k => caches.delete(k))).then(() => self.clients.claim()).then(() => old.length > 0);
+  });
+  e.waitUntil(done);
+  // Mise à jour (pas première installation) : on recharge les pages ouvertes, pour qu'aucune ne garde
+  // un mélange d'ancienne et de nouvelle version. Hors de waitUntil : la navigation a besoin que
+  // l'activation soit terminée, sinon les deux s'attendent mutuellement.
+  done.then(updated => updated && self.clients.matchAll({ type: "window" })
+    .then(cs => cs.forEach(c => c.navigate(c.url).catch(() => {}))));
 });
 
 self.addEventListener("fetch", e => {
@@ -67,14 +72,25 @@ self.addEventListener("fetch", e => {
     return;
   }
 
-  // Ressources : cache d'abord, puis réseau (et mise en cache).
+  // Polices, icônes, bibliothèques : ne changent pas, cache d'abord.
+  if (/\/(assets|icons)\//.test(url.pathname) || url.pathname.endsWith(".ico")) {
+    e.respondWith(
+      caches.open(CACHE).then(c => c.match(req).then(hit => hit || fetch(req).then(res => {
+        if (res && res.ok) c.put(req, res.clone());
+        return res;
+      })))
+    );
+    return;
+  }
+
+  // CSS, JS, manifeste : réseau d'abord, comme la page. Sinon, après un déploiement,
+  // la nouvelle page tournait avec l'ancien CSS/JS du cache (texte qui déborde, ancien titre).
   e.respondWith(
-    caches.match(req).then(hit => hit || fetch(req).then(res => {
-      if (res && res.ok) {
-        const copy = res.clone();
-        caches.open(CACHE).then(c => c.put(req, copy));
-      }
-      return res;
-    }))
+    fetch(req, { cache: "no-cache" })
+      .then(res => {
+        if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
+        return res;
+      })
+      .catch(() => caches.open(CACHE).then(c => c.match(req)))
   );
 });

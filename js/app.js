@@ -176,4 +176,7 @@ initTheme();
 buildCats();start();
 /* hors ligne : service worker (HTTPS ou localhost uniquement) */
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"||location.hostname==="127.0.0.1"))
- addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+ addEventListener("load",()=>{
+  navigator.serviceWorker.register("sw.js").then(reg=>{
+   /* appli restée ouverte en arrière-plan (iPhone) : on vérifie s'il y a une mise à jour en revenant */
+   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")reg.update().catch(()=>{})})}).catch(()=>{})});

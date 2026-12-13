@@ -26,10 +26,22 @@ jobs:
       - name: Préparer le site
         run: |
           mkdir _site
-          cp -r index.html sw.js manifest.webmanifest css js assets icons .nojekyll _site/
+          cp -r index.html sw.js manifest.webmanifest favicon.ico css js assets icons .nojekyll _site/
           # Version du cache = commit : les appareils se mettent à jour automatiquement
-          sed -i "s/const VERSION = \"[^\"]*\";/const VERSION = \"${GITHUB_SHA::8}\";/" _site/sw.js
+          V="${GITHUB_SHA::8}"
+          sed -i "s/const VERSION = \"[^\"]*\";/const VERSION = \"$V\";/" _site/sw.js
+          # Version dans l'adresse du CSS et des JS : après un déploiement, le navigateur ne peut pas
+          # réutiliser l'ancien fichier, même depuis sa mémoire (sinon : nouvelle page + ancien CSS/JS).
+          sed -i -e "s#href=\"css/style.css\"#href=\"css/style.css?v=$V\"#" -e "s#src=\"js/app.js\"#src=\"js/app.js?v=$V\"#" _site/index.html
+          sed -i "s#from \"\./\([a-z]*\)\.js\"#from \"./\1.js?v=$V\"#g" _site/js/*.js
+          sed -i "s#^  \"\(css/[a-z]*\.css\|js/[a-z]*\.js\)\",#  \"\1?v=$V\",#" _site/sw.js
           grep "const VERSION" _site/sw.js
+          # Chaque fichier de PRECACHE doit exister : sinon l'installation du service worker échoue
+          # et les appareils restent bloqués sur l'ancienne version.
+          for f in $(sed -n '/^const PRECACHE/,/^];/p' _site/sw.js | grep -o '"[^"]*"' | tr -d '"' | sed 's/?.*//' | grep -v '^\./$'); do
+            [ -f "_site/$f" ] || { echo "Fichier manquant dans le site : $f"; exit 1; }
+          done
+          grep -c "?v=$V" _site/index.html _site/sw.js _site/js/app.js
 
       - uses: actions/configure-pages@v5
 
