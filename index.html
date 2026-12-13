@@ -290,7 +290,31 @@ body.done .ctl.prim,body.done .ctl.sec,body.done .tip,body.done .ans,body.done .
  .ai-row{flex-direction:column}.ai-row .field{width:100%}
  #paneImp .ctl-l button{flex:1 1 100%}
 }
-@media (prefers-reduced-motion:reduce){.card,.bar i{transition:none}.result{animation:none}}
+.danger{background:var(--ko);border-color:var(--ko);color:#fff}
+.danger:hover{border-color:var(--ko);filter:brightness(1.06)}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+.win .ring{display:none}
+.win .r-title{font-size:1.9rem;margin-top:4px}
+.win-badge{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--ok) 16%,var(--front));color:var(--ok)}
+.win-badge svg{width:30px;height:30px;stroke:currentColor;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.result:not(.win) .win-badge{display:none}
+.win .r-sub{margin-bottom:18px}
+#dlgReset{width:min(420px,92vw)}
+#dlgReset .dl-in{padding:26px 24px 22px;text-align:center;overflow:hidden}
+.rz-ico{width:58px;height:58px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--ko) 14%,var(--front));color:var(--ko);transition:transform .35s cubic-bezier(.16,1,.3,1),background .25s}
+.rz-ico svg{width:26px;height:26px;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#dlgReset[data-step="2"] .rz-ico{transform:scale(1.12) rotate(-8deg);background:var(--ko);color:#fff}
+#dlgReset h2{font:700 1.35rem/1.25 Fraunces,Georgia,serif;margin:0 0 8px;text-wrap:balance}
+#dlgReset p{margin:0 auto;max-width:32ch;color:var(--muted);font-weight:600;font-size:.92rem;line-height:1.5}
+#dlgReset p b{color:var(--fink)}
+.rz-body{animation:rzIn .32s cubic-bezier(.16,1,.3,1)}
+@keyframes rzIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.rz-steps{display:flex;justify-content:center;gap:6px;margin:16px 0 18px}
+.rz-steps i{width:22px;height:4px;border-radius:2px;background:var(--line);transition:background .25s}
+.rz-steps i.on{background:var(--ko)}
+#dlgReset .ctl-l{justify-content:center;margin-top:0}
+#dlgReset .ctl-l button{flex:1 1 0;min-width:0;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.card,.bar i{transition:none}.result{animation:none}.rz-body{animation:none}.rz-ico{transition:none}}
 </style>
 </head>
 <body>
@@ -299,6 +323,7 @@ body.done .ctl.prim,body.done .ctl.sec,body.done .tip,body.done .ans,body.done .
   <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><button id="myDecks"></button><button class="icon" id="palette" aria-label="Choisir un thème" title="Thèmes"></button><button class="icon" id="fs" aria-label="Plein écran" title="Plein écran"></button><button class="icon" id="theme" aria-label="Basculer clair / sombre" title="Clair / sombre"></button></div>
 </header>
 <div class="opts"><label class="sw"><input type="checkbox" id="learn"><i></i><span>Mode apprentissage<span>Droite = trouvé, gauche = pas trouvé</span></span></label>
+<label class="sw"><input type="checkbox" id="mast"><i></i><span>Mode maîtrise<span>Les cartes ratées reviennent plus souvent</span></span></label>
 <label class="sw"><input type="checkbox" id="typing"><i></i><span>Réponse au clavier<span>Écris la traduction anglaise</span></span></label>
 <label class="sw" id="rowFuse" style="display:none"><input type="checkbox" id="noFuse"><i></i><span>Validation stricte<span>Désactive la tolérance aux fautes de frappe</span></span></label>
 <label class="catw" id="catw" hidden><span class="lbl" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Catégorie</span><select id="cat"></select></label></div>
@@ -324,6 +349,7 @@ body.done .ctl.prim,body.done .ctl.sec,body.done .tip,body.done .ans,body.done .
 </div>
 <div class="tip"><span class="kb"><kbd>Espace</kbd> retourner · <kbd>←</kbd> <kbd>→</kbd> précédente / suivante · <kbd>↑</kbd> <kbd>↓</kbd> verso / recto · <kbd>Ctrl</kbd>+<kbd>Z</kbd> annuler · ou glisse la carte</span><span class="tc">Glisse la carte à gauche ou à droite · touche la carte pour la retourner</span></div>
 <div class="result" id="result" hidden>
+  <div class="win-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></div>
   <h2 class="r-title" id="rt"></h2><p class="r-sub" id="rp"></p>
   <div class="ring" id="ring"><div><span class="big" id="rs"></span><small id="rn"></small></div></div>
   <div id="rm" hidden></div>
@@ -355,6 +381,15 @@ body.done .ctl.prim,body.done .ctl.sec,body.done .tip,body.done .ans,body.done .
   </section>
  </div>
 </dialog>
+<dialog id="dlgReset" aria-labelledby="rzT" aria-describedby="rzP" data-step="1">
+ <div class="dl-in">
+  <div class="rz-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></div>
+  <div class="rz-body" id="rzBody"><h2 id="rzT"></h2><p id="rzP"></p></div>
+  <div class="rz-steps" aria-hidden="true"><i class="on"></i><i id="rzDot2"></i></div>
+  <div class="ctl-l"><button id="rzNo"></button><button id="rzYes" class="danger"></button></div>
+ </div>
+</dialog>
+<canvas id="confetti" hidden></canvas>
 <dialog id="dlgTheme" aria-labelledby="dlgThT">
  <div class="dl-in">
   <div class="dl-head"><h2 id="dlgThT">Thème</h2><button class="icon" id="dlgThX" aria-label="Fermer"></button></div>
@@ -509,7 +544,71 @@ function check(){const raw=$("ans").value;if(!canon(raw))return;
  $("fb").className="fb "+(g.ok?"good":"bad");
  $("fb").textContent=!g.ok?"Pas tout à fait : "+deck[i].en:g.n?"Correct ("+g.n+" réponses valides) · toutes : "+deck[i].en:g.typo?"Correct, à une faute près : "+deck[i].en:"Correct !";
  card.classList.add("flip");$("ok").innerHTML=ic("right")+"Suivante"}
-function proceed(){step(learn?(lastOK?1:-1):-1)}
+function proceed(){step(learn||mast?(lastOK?1:-1):-1)}
+/* --- mode maîtrise ---
+ Progression sauvegardée par paquet et par carte (localStorage).
+ Horloge S.t = nombre de réponses données sur le paquet. Chaque carte : niveau lv, échéance due, erreurs lap.
+ Ratée : niveau 0, revient après 2 autres cartes. Trouvée : niveau +1, revient après 2^(niveau+1) cartes (4, 8, 16, 32…).
+ Maîtrisée à partir du niveau 3. Les nouvelles cartes reçoivent une échéance au hasard : elles sont mélangées aux révisions. */
+let mast=false,S=null,mCur=null;
+const M_GOAL=3,M_FAIL=2,M_MAX=256;
+const mKey=()=>"mastery:"+(curDeck&&curDeck.title||"");
+const cid=c=>c.fr+"␟"+c.en;
+function mLoad(){try{S=JSON.parse(localStorage.getItem(mKey()))}catch(e){S=null}if(!S||typeof S.t!=="number"||!S.c)S={t:0,c:{}}}
+function mSave(){try{localStorage.setItem(mKey(),JSON.stringify(S))}catch(e){}}
+function mState(c,n){const k=cid(c);return S.c[k]||(S.c[k]={lv:0,due:S.t+Math.floor(Math.random()*n),lap:0})}
+function mPick(){const P=pool(),n=P.length;P.forEach(c=>mState(c,n));
+ const C=n>1&&mCur?P.filter(c=>cid(c)!==cid(mCur)):P;
+ let best=null,bd=Infinity,bl=-1,ties=0;
+ for(const c of C){const s=S.c[cid(c)];
+  if(s.due<bd||(s.due===bd&&s.lap>bl)){best=c;bd=s.due;bl=s.lap;ties=1}
+  else if(s.due===bd&&s.lap===bl&&Math.random()<1/++ties)best=c}
+ return mCur=best}
+function mAnswer(ok){const s=S.c[cid(mCur)];S.t++;
+ if(ok){s.lv++;s.due=S.t+Math.min(2**(s.lv+1),M_MAX)}else{s.lv=0;s.lap++;s.due=S.t+M_FAIL}
+ mSave()}
+const mDone=()=>pool().filter(c=>{const s=S.c[cid(c)];return s&&s.lv>=M_GOAL}).length;
+const mPct=()=>Math.floor(mDone()/pool().length*100);
+function mHud(){const pc=mPct();$("bar").style.width=pc+"%";$("count").textContent=pc+" % maîtrisé";$("score").textContent=""}
+function mWin(party){scene.style.display="none";$("ansRow").hidden=true;$("fb").textContent="";$("flip").disabled=true;
+ $("bar").style.width="100%";$("count").textContent="100 % maîtrisé";$("score").textContent="";
+ const P=pool();missed=P.filter(c=>S.c[cid(c)].lap).sort((a,b)=>S.c[cid(b)].lap-S.c[cid(a)].lap);
+ $("result").classList.add("win");
+ $("rt").textContent="Liste maîtrisée !";
+ $("rp").textContent=P.length+" carte"+(P.length>1?"s":"")+" maîtrisée"+(P.length>1?"s":"")+(cat?" dans «\u00a0"+cat+"\u00a0»":"");
+ $("rm").innerHTML='<ul class="miss">'+missed.map(m=>"<li><b>"+esc(m.fr)+"</b><span>"+esc(m.en)+"</span></li>").join("")+"</ul>";
+ $("rm").hidden=true;$("showMiss").innerHTML=ic("eye")+missLbl();$("showMiss").style.display=missed.length?"":"none";$("redo").style.display="none";
+ $("again").innerHTML=ic("redo")+"Recommencer à zéro";
+ document.body.classList.add("done");$("result").hidden=false;$("result").scrollIntoView({block:"nearest"});$("again").focus({preventScroll:true});
+ if(party)confetti()}
+const missLbl=()=>$("rm").hidden?(mast?"Voir les "+missed.length+" carte"+(missed.length>1?"s":"")+" qui t'ont résisté":"Voir les "+missed.length+" cartes à revoir"):"Masquer la liste";
+function mReset(){try{localStorage.removeItem(mKey())}catch(e){}S={t:0,c:{}};mCur=null;start()}
+/* confettis : un seul moment, couleurs du thème */
+function confetti(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+ const cv=$("confetti"),x=cv.getContext("2d"),dpr=Math.min(devicePixelRatio||1,2),W=innerWidth,H=innerHeight;
+ cv.hidden=false;cv.width=W*dpr;cv.height=H*dpr;x.scale(dpr,dpr);
+ const st=getComputedStyle(root),col=["--accent","--ok","--ko","--back","--line"].map(v=>st.getPropertyValue(v).trim()).filter(Boolean);
+ const ps=[];for(let k=0;k<170;k++){const left=k%2===0,a=(left?-60:-120)*Math.PI/180+(Math.random()-.5)*.9,v=9+Math.random()*9;
+  ps.push({x:left?-10:W+10,y:H*.62,vx:Math.cos(a)*v,vy:Math.sin(a)*v,w:6+Math.random()*6,h:8+Math.random()*8,r:Math.random()*6,vr:(Math.random()-.5)*.35,c:col[k%col.length],f:Math.random()*6})}
+ const t0=performance.now();
+ (function fr(now){const el=now-t0;x.clearRect(0,0,W,H);
+  for(const p of ps){p.vy+=.32;p.vx*=.985;p.vy*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.f+=.12;
+   x.save();x.globalAlpha=Math.max(0,1-Math.max(0,el-2200)/900);x.translate(p.x,p.y);x.rotate(p.r);x.scale(1,Math.cos(p.f));x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()}
+  if(el<3100)requestAnimationFrame(fr);else{x.clearRect(0,0,W,H);cv.hidden=true}})(t0)}
+/* remise à zéro : double confirmation */
+const dlgR=$("dlgReset");
+function rzStep(n){dlgR.dataset.step=n;const b=$("rzBody");b.style.animation="none";void b.offsetWidth;b.style.animation="";
+ $("rzDot2").className=n===2?"on":"";
+ if(n===1){const d=mDone(),tot=all.length;
+  $("rzT").textContent="Remettre à zéro ?";
+  $("rzP").innerHTML="Toute la progression du paquet <b>«\u00a0"+esc(deckInfo.title)+"\u00a0»</b> sera effacée, pas seulement la catégorie affichée.";
+  $("rzNo").textContent="Annuler";$("rzYes").textContent="Continuer"}
+ else{$("rzT").textContent="Tu es sûr de vouloir tout perdre ?";
+  $("rzP").textContent="C'est définitif : chaque carte repart au niveau 0.";
+  $("rzNo").textContent="Non, je garde";$("rzYes").textContent="Oui, effacer"}
+ $("rzNo").focus()}
+$("rzNo").onclick=()=>dlgR.close();
+$("rzYes").onclick=()=>{if(dlgR.dataset.step==="1")rzStep(2);else{dlgR.close();mReset()}};
 let hist=[],deck=[],i=0,found=0,missed=[],learn=false,drag=null,busy=false;
 const card=$("card"),scene=$("scene"),stamp=$("stamp"),root=document.documentElement;
 /* thème */
@@ -521,18 +620,20 @@ const pool=()=>cat?all.filter(c=>c.c===cat):all;
 function buildCats(){const cs=[...new Set(all.map(c=>c.c).filter(Boolean))];
  if(!cs.includes(cat))cat="";$("catw").hidden=cs.length<2;
  $("cat").innerHTML='<option value="">Toutes les catégories ('+all.length+')</option>'+cs.map(c=>'<option value="'+esc(c)+'"'+(c===cat?" selected":"")+'>'+esc(c)+' ('+all.filter(x=>x.c===c).length+')</option>').join("")}
-function start(list){hist=[];deck=mix(list||pool());i=0;found=0;missed=[];$("result").hidden=true;document.body.classList.remove("done");scene.style.display="";$("flip").disabled=false;show()}
+function start(list){hist=[];if(mast){mLoad();mCur=null;deck=[mPick()]}else deck=mix(list||pool());i=0;found=0;missed=[];$("result").hidden=true;$("result").classList.remove("win");$("again").innerHTML=ic("redo")+"Recommencer";document.body.classList.remove("done");scene.style.display="";$("flip").disabled=false;if(mast&&mPct()===100){mWin(false);return}show()}
 function show(){const d=deck[i];card.style.transition="none";card.classList.remove("flip");void card.offsetWidth;card.style.transition="";
  $("fr").textContent=d.fr;$("en").textContent=d.en;$("note").textContent=d.n;$("tagF").textContent=$("tagB").textContent=d.c;
  resetAns();
  $("count").textContent="Carte "+(i+1)+" / "+deck.length;
  $("bar").style.width=((learn?i:i+1)/deck.length*100)+"%";
- $("score").innerHTML=learn?'<span class="ko">✗ '+missed.length+'</span> · <span class="ok">✓ '+found+'</span>':"";
+ $("score").innerHTML=mast?"":learn?'<span class="ko">✗ '+missed.length+'</span> · <span class="ok">✓ '+found+'</span>':"";
  $("undo").disabled=!hist.length;
- const lt=learn?"Pas trouvé":"Précédente",rt=learn?"Trouvé":"Suivante";
- $("bL").innerHTML=ic(learn?"x":"left")+'<span class="lbl">'+lt+'</span>';$("bL").setAttribute("aria-label",lt);$("bL").className=learn?"neg":"";
- $("bR").innerHTML=ic(learn?"check":"right")+'<span class="lbl">'+rt+'</span>';$("bR").setAttribute("aria-label",rt);$("bR").className=learn?"pos":""}
-function undo(){if(busy||!hist.length)return;const h=hist.pop();i=h.i;found=h.found;missed=h.missed;
+ if(mast)mHud();
+ $("shuf").innerHTML=mast?ic("redo")+"Remettre à zéro":ic("shuffle")+"Mélanger";
+ const jg=learn||mast,lt=jg?"Pas trouvé":"Précédente",rt=jg?"Trouvé":"Suivante";
+ $("bL").innerHTML=ic(jg?"x":"left")+'<span class="lbl">'+lt+'</span>';$("bL").setAttribute("aria-label",lt);$("bL").className=jg?"neg":"";
+ $("bR").innerHTML=ic(jg?"check":"right")+'<span class="lbl">'+rt+'</span>';$("bR").setAttribute("aria-label",rt);$("bR").className=jg?"pos":""}
+function undo(){if(busy||!hist.length)return;const h=hist.pop();i=h.i;found=h.found;missed=h.missed;if(h.m){S=JSON.parse(h.m);mSave();mCur=h.cur;deck=[mCur];i=0;$("result").classList.remove("win");$("again").innerHTML=ic("redo")+"Recommencer"}
  $("result").hidden=true;document.body.classList.remove("done");scene.style.display="";$("flip").disabled=false;reset();show()}
 function flip(){card.classList.toggle("flip")}
 function reset(){scene.style.transition="none";scene.style.transform="";scene.style.opacity=1;stamp.style.opacity=0;scene.style.setProperty("--tint","transparent")}
@@ -541,8 +642,9 @@ function step(dir){if(busy)return;busy=true;
  setTimeout(()=>{apply(dir);reset();busy=false;
   if(scene.style.display!=="none"&&!matchMedia("(prefers-reduced-motion:reduce)").matches)scene.animate([{opacity:0,transform:"scale(.94) translateY(12px)"},{opacity:1,transform:"none"}],{duration:240,easing:"ease-out"})},250)}
 function apply(dir){
- hist.push({i,found,missed:missed.slice()});
- if(learn){if(dir>0)found++;else missed.push(deck[i]);i++;if(i>=deck.length){finish();return}}
+ hist.push({i,found,missed:missed.slice(),m:mast?JSON.stringify(S):null,cur:mCur});
+ if(mast){mAnswer(dir>0);if(mPct()===100){mWin(true);return}deck=[mPick()];i=0}
+ else if(learn){if(dir>0)found++;else missed.push(deck[i]);i++;if(i>=deck.length){finish();return}}
  else i=(i+dir+deck.length)%deck.length;
  show()}
 function finish(){scene.style.display="none";$("ansRow").hidden=true;$("fb").textContent="";$("flip").disabled=true;$("bar").style.width="100%";
@@ -560,22 +662,23 @@ function finish(){scene.style.display="none";$("ansRow").hidden=true;$("fb").tex
 scene.addEventListener("pointerdown",e=>{if(busy)return;drag={x:e.clientX,dx:0};scene.setPointerCapture(e.pointerId);scene.style.transition="none"});
 scene.addEventListener("pointermove",e=>{if(!drag)return;const dx=drag.dx=e.clientX-drag.x;
  scene.style.transform="translateX("+dx+"px) rotate("+dx/25+"deg)";
- if(learn&&Math.abs(dx)>8){const R=dx>0;stamp.className="stamp "+(R?"ok":"ko");stamp.textContent=R?"Trouvé":"Pas trouvé";
+ if((learn||mast)&&Math.abs(dx)>8){const R=dx>0;stamp.className="stamp "+(R?"ok":"ko");stamp.textContent=R?"Trouvé":"Pas trouvé";
   stamp.style.opacity=Math.min(Math.abs(dx)/120,1);scene.style.setProperty("--tint",R?"var(--ok)":"var(--ko)")}
  else{stamp.style.opacity=0;scene.style.setProperty("--tint","transparent")}});
 function release(){if(!drag)return;const dx=drag.dx;drag=null;
  if(Math.abs(dx)>100)step(dx<0?-1:1);
  else{if(Math.abs(dx)<6)flip();scene.style.transition="transform .2s";scene.style.transform="";stamp.style.opacity=0;scene.style.setProperty("--tint","transparent")}}
 scene.addEventListener("pointerup",release);scene.addEventListener("pointercancel",release);
-$("flip").onclick=flip;$("bL").onclick=()=>step(-1);$("bR").onclick=()=>step(1);$("shuf").onclick=()=>{if(learn&&i>0&&!confirm("Mélanger recommence la série : ta progression ("+i+" / "+deck.length+") sera perdue. Continuer ?"))return;start()};
-$("again").onclick=()=>start();$("showMiss").onclick=()=>{const h=$("rm").hidden=!$("rm").hidden;$("showMiss").innerHTML=ic("eye")+(h?"Voir les "+missed.length+" cartes à revoir":"Masquer la liste")};$("redo").onclick=()=>start(missed);
+$("flip").onclick=flip;$("bL").onclick=()=>step(-1);$("bR").onclick=()=>step(1);$("shuf").onclick=()=>{if(mast){rzStep(1);dlgR.showModal();rzStep(1);return}if(learn&&i>0&&!confirm("Mélanger recommence la série : ta progression ("+i+" / "+deck.length+") sera perdue. Continuer ?"))return;start()};
+$("again").onclick=()=>{if(mast&&$("result").classList.contains("win"))mReset();else start()};$("showMiss").onclick=()=>{$("rm").hidden=!$("rm").hidden;$("showMiss").innerHTML=ic("eye")+missLbl()};$("redo").onclick=()=>start(missed);
 const pref=(k,v)=>{try{v===undefined?v=localStorage.getItem(k):localStorage.setItem(k,v)}catch(e){}return v};
-$("learn").onchange=e=>{learn=e.target.checked;pref("learn",learn?"1":"0");start()};
+$("learn").onchange=e=>{learn=e.target.checked;pref("learn",learn?"1":"0");if(learn&&mast){mast=$("mast").checked=false;pref("mast","0")}start()};
+$("mast").onchange=e=>{mast=e.target.checked;pref("mast",mast?"1":"0");if(mast&&learn){learn=$("learn").checked=false;pref("learn","0")}start()};
 $("cat").onchange=e=>{cat=e.target.value;start()};
 $("ok").onclick=()=>checked?proceed():check();
 $("typing").onchange=e=>{typing=e.target.checked;pref("typing",typing?"1":"0");$("rowFuse").style.display=typing?"flex":"none";resetAns()};
 $("noFuse").onchange=e=>{noFuse=e.target.checked;pref("noFuse",noFuse?"1":"0")};
-learn=$("learn").checked=pref("learn")==="1";typing=$("typing").checked=pref("typing")==="1";noFuse=$("noFuse").checked=pref("noFuse")==="1";
+learn=$("learn").checked=pref("learn")==="1";mast=$("mast").checked=pref("mast")==="1"&&!learn;typing=$("typing").checked=pref("typing")==="1";noFuse=$("noFuse").checked=pref("noFuse")==="1";
 if(typing)$("rowFuse").style.display="flex";
 if(!document.fullscreenEnabled)$("fs").style.display="none";
 $("fs").onclick=()=>{try{(document.fullscreenElement?document.exitFullscreen():root.requestFullscreen()).catch(()=>{})}catch(e){}};
