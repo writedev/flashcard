@@ -65,9 +65,17 @@ function buildCats(){const cs=cats=[...new Set(all.map(c=>c.c).filter(Boolean))]
  if(!cs.includes(cat))cat="";$("catw").hidden=cs.length<2;
  $("cat").innerHTML='<option value="">Toutes les catégories ('+all.length+')</option>'+cs.map(c=>'<option value="'+esc(c)+'"'+(c===cat?" selected":"")+'>'+esc(c)+' ('+all.filter(x=>x.c===c).length+')</option>').join("")}
 function start(list){hist=[];combo=0;if(mast){M.load(curDeck.title);mCur=null;deck=[mNext()]}else deck=mix(list||pool());i=0;found=0;missed=[];$("result").hidden=true;$("result").classList.remove("win");$("again").innerHTML=ic("redo")+"Recommencer";document.body.classList.remove("done");scene.style.display="";$("flip").disabled=false;if(mast&&M.pct(pool())===100){mWin(false);return}show()}
+/* réduit la taille du texte jusqu'à ce qu'il tienne dans la carte ; sinon la zone défile */
+function fitText(){for(const f of card.querySelectorAll(".fit")){const t=f.firstElementChild;t.style.fontSize="";t.classList.remove("sm");f.scrollTop=0;
+ let s=parseFloat(getComputedStyle(t).fontSize);const min=15;
+ while(f.scrollHeight>f.clientHeight+3&&s>min){s=Math.max(min,s*.9);t.style.fontSize=s+"px";t.classList.toggle("sm",s<22)}
+ const more=f.scrollHeight>f.clientHeight+3;f.classList.toggle("more",more);f.classList.remove("end")}}
+card.addEventListener("scroll",e=>{const f=e.target;if(f.classList&&f.classList.contains("fit"))f.classList.toggle("end",f.scrollTop+f.clientHeight>=f.scrollHeight-2)},true);
+let fitW=0,fitH=0;new ResizeObserver(([e])=>{const{width:w,height:h}=e.contentRect;if(Math.abs(w-fitW)>1||Math.abs(h-fitH)>1){fitW=w;fitH=h;fitText()}}).observe(scene);
+document.fonts&&document.fonts.ready.then(fitText);
 function show(){const d=deck[i];card.style.transition="none";card.classList.remove("flip");void card.offsetWidth;card.style.transition="";
  $("fr").textContent=d.fr;$("en").textContent=d.en;$("note").textContent=d.n;$("tagF").textContent=$("tagB").textContent=d.c;$("tagF").dataset.ci=$("tagB").dataset.ci=Math.max(cats.indexOf(d.c),0)%6;updCombo();
- resetAns();
+ resetAns();fitText();
  $("count").textContent="Carte "+(i+1)+" / "+deck.length;
  $("bar").style.width=((learn?i:i+1)/deck.length*100)+"%";
  $("score").innerHTML=mast?"":learn?'<span class="ko" title="Pas trouvées">'+ic("x")+missed.length+'</span><span class="ok" title="Trouvées">'+ic("check")+found+'</span>':"";
