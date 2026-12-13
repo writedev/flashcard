@@ -1,7 +1,7 @@
 /* Service worker : permet d'utiliser l'application hors ligne.
    Tous les chemins sont relatifs : ça marche sous https://user.github.io/depot/.
    Le déploiement (GitHub Actions) remplace VERSION par le commit et versionne les adresses CSS/JS. */
-const VERSION = "v10";
+const VERSION = "v11";
 const CACHE = "flashcards-" + VERSION;
 const PRECACHE = [
   "./",
@@ -72,8 +72,12 @@ self.addEventListener("fetch", e => {
     return;
   }
 
-  // Polices, icônes, bibliothèques : ne changent pas, cache d'abord.
-  if (/\/(assets|icons)\//.test(url.pathname) || url.pathname.endsWith(".ico")) {
+  // Cache d'abord pour ce qui ne change jamais à adresse égale :
+  // - polices, icônes, bibliothèques ;
+  // - CSS/JS versionnés (?v=commit, ajouté au déploiement) : une nouvelle version a une autre adresse,
+  //   donc aucun risque d'ancien fichier. Avant, ils passaient par le réseau à chaque ouverture
+  //   (une douzaine d'allers-retours en cascade à cause des imports) : c'était la latence au chargement.
+  if (/\/(assets|icons)\//.test(url.pathname) || url.pathname.endsWith(".ico") || url.searchParams.has("v")) {
     e.respondWith(
       caches.open(CACHE).then(c => c.match(req).then(hit => hit || fetch(req).then(res => {
         if (res && res.ok) c.put(req, res.clone());
@@ -83,8 +87,7 @@ self.addEventListener("fetch", e => {
     return;
   }
 
-  // CSS, JS, manifeste : réseau d'abord, comme la page. Sinon, après un déploiement,
-  // la nouvelle page tournait avec l'ancien CSS/JS du cache (texte qui déborde, ancien titre).
+  // CSS/JS sans version (développement en local) et manifeste : réseau d'abord, cache si hors ligne.
   e.respondWith(
     fetch(req, { cache: "no-cache" })
       .then(res => {
