@@ -4,31 +4,31 @@
 - Mode : Operate. Public : le propriétaire, au téléphone, au pouce, en clair comme en sombre.
 - Réponses : identité unique + clair/sombre (le sélecteur de 11 thèmes disparaît) ; usage jour et soir à parts égales,
   le site suit le système ; à éviter : scolaire/austère, « appli tech » froide, chargé.
-- Direction choisie : « L'habituel » (canon des applis de flashcards), barre de finition : Things 3.
+- Direction choisie : 1er tour « L'habituel » (Things 3), rejeté après construction (« l'identité visuelle est très mauvaise,
+  je voudrais me rappeler de l'appli rien qu'en voyant son UI »). 2e tour : l'utilisateur écarte les 4 directions proposées
+  et épingle « un style un peu comme Duolingo » : genre ludique, sans copier Duolingo (ni hibou, ni son vert, ni sa police).
 - Contraintes : hors ligne, aucun compte, français, tutoiement, mobile d'abord, fichier statique unique.
 
 ## Direction contract
 
-THESIS : Une appli de flashcards que la main connaît déjà (le canon Quizlet/Anki), finie avec le calme
-et la précision de Things 3. Elle refuse le décor : pas de serif d'affichage, pas de pointillés
-dans la carte, pas de dégradé de fond, pas de carnaval de 11 thèmes.
+THESIS : L'appli de flashcards qu'on reconnaît en un coup d'œil : une révision qui se joue comme un jeu, avec des boutons
+épais qu'on enfonce, une mascotte (une petite flashcard qui réagit) et des écrans qui fêtent les progrès. Elle refuse
+le gris neutre et sans visage du standard.
 
-OWN-WORLD : Fond gris système neutre, cartes blanches à coins de 20 px et ombre douce et courte ;
-un seul bleu (#2B6BE6) pour l'action principale et la sélection ; vert et rouge uniquement pour
-trouvé / pas trouvé. Police système (SF sur iPhone), une seule famille, échelle serrée.
-Boutons en rectangles arrondis (14 px), contrôle segmenté pour les modes, listes groupées façon iOS.
+OWN-WORLD : Fond blanc (sombre : #17141f violet nuit), violet électrique #6e4bf5 avec sa tranche #4f2fd1, vert / rouge en
+lavis pour trouvé / pas trouvé, jaune #ffb020 pour la série et les notes. Nunito 700 à 900, majuscules espacées sur
+les boutons. Tout a une tranche de 3 à 6 px : boutons, segments, carte, fenêtres. Une couleur par catégorie sur la carte.
 
-STORY : J'ouvre, je vois ma carte, je la retourne, je glisse : vert à droite, rouge à gauche.
-Je change de mode d'un geste dans le contrôle segmenté, et je vois combien il me reste.
+STORY : J'ouvre et je vois la mascotte et ma carte ; je retourne, je glisse ; la flamme compte mes bonnes réponses
+d'affilée ; à la fin, la mascotte réagit à mon score et trois tuiles me disent où j'en suis.
 
-FIRST VIEWPORT : En-tête (titre du paquet + Mes flashcards + clair/sombre), contrôle segmenté
-Libre / Apprentissage / Maîtrise pleine largeur, pastilles d'options, barre de progression,
-la carte occupe tout l'espace restant avec le paquet qui dépasse dessous, puis la rangée
-✗ / Retourner / ✓ dans la zone du pouce.
+FIRST VIEWPORT : En-tête (mascotte-logo, titre du paquet, Mes flashcards, plein écran, clair/sombre), trois segments
+en relief Libre / Apprentissage / Maîtrise, pastilles, barre de progression épaisse avec la flamme, la carte à tranche
+qui prend la place restante, puis ✗ / RETOURNER / ✓ en relief dans la zone du pouce.
 
-FORM : seed: none (pinned) « L'habituel » choisi par l'utilisateur (sortie standard), références : « Things 3 ».
+FORM : seed: none (pinned) « nan je voudrais un style un peu commez dualinguo » (réponse de l'utilisateur au 2e tour).
 
 FINISH : "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"
 
-Geste signature : la pile du paquet visible sous la carte ; la carte suivante monte de la pile
-quand tu réponds, et la carte glissée se teinte en vert ou rouge sous le doigt.
+Geste signature : les boutons et la carte s'enfoncent physiquement ; la mascotte change d'expression
+(contente, ravie, bof, inquiète, paniquée) selon le résultat et la remise à zéro.

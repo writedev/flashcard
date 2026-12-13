@@ -1,84 +1,232 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-13T12:00:00Z",
+  "generatedAt": "2026-12-13T17:00:00Z",
   "title": "Design System: Flashcards",
   "extensions": {
     "colorMeta": {
-      "stylo-blue": { "role": "primary", "displayName": "Bleu stylo", "canonical": "#2b6be6", "tonalRamp": ["#0f2350", "#163578", "#1f4aa6", "#2b6be6", "#5b8ef0", "#8fb2f5", "#c3d6fa", "#e7efff"] },
-      "found-green": { "role": "state", "displayName": "Vert trouvé", "canonical": "#1d8a4b", "tonalRamp": ["#0b2e19", "#114526", "#176635", "#1d8a4b", "#35c072", "#79d7a1", "#b7ebcd", "#e3f4ea"] },
-      "missed-red": { "role": "state", "displayName": "Rouge pas trouvé", "canonical": "#d6343a", "tonalRamp": ["#3a0e10", "#5e1619", "#962226", "#d6343a", "#ff5f63", "#ff9396", "#ffc6c7", "#fde8e8"] },
-      "ground": { "role": "neutral", "displayName": "Fond gris système", "canonical": "#f2f2f6", "tonalRamp": ["#111113", "#1d1d21", "#34343a", "#6b6b73", "#9d9da7", "#dcdce2", "#e6e6eb", "#f2f2f6"] }
+      "electric-violet": {
+        "role": "primary",
+        "displayName": "Violet électrique",
+        "canonical": "#6e4bf5",
+        "tonalRamp": [
+          "#1d1147",
+          "#2e1c75",
+          "#4527c4",
+          "#6e4bf5",
+          "#8d72ff",
+          "#b3a2ff",
+          "#d4c8ff",
+          "#efeaff"
+        ]
+      },
+      "streak-yellow": {
+        "role": "secondary",
+        "displayName": "Jaune série",
+        "canonical": "#ffb020",
+        "tonalRamp": [
+          "#3a2c12",
+          "#6b4a00",
+          "#c26f00",
+          "#ffb020",
+          "#ffc552",
+          "#ffd88a",
+          "#ffe9bf",
+          "#fff3d6"
+        ]
+      },
+      "found-green": {
+        "role": "state",
+        "displayName": "Vert trouvé",
+        "canonical": "#1fa855",
+        "tonalRamp": [
+          "#0d2e1a",
+          "#16301f",
+          "#158a43",
+          "#1fa855",
+          "#2bc46a",
+          "#5ee38f",
+          "#a6e6be",
+          "#e3f8ea"
+        ]
+      },
+      "missed-red": {
+        "role": "state",
+        "displayName": "Rouge pas trouvé",
+        "canonical": "#e5484d",
+        "tonalRamp": [
+          "#3a1b22",
+          "#6b2a35",
+          "#cf3036",
+          "#e5484d",
+          "#ff5a5f",
+          "#ff8a8d",
+          "#ffc2c2",
+          "#ffe9e9"
+        ]
+      }
     },
     "typographyMeta": {
-      "title": { "displayName": "Titre", "purpose": "Titre du paquet dans l'en-tête et des feuilles." },
-      "card-word": { "displayName": "Mot de la carte", "purpose": "Le recto ou le verso de la carte, rien d'autre." },
-      "body": { "displayName": "Texte", "purpose": "Aide et contenus des feuilles." },
-      "label": { "displayName": "Étiquette", "purpose": "Compteur, catégories, pastilles, segments." },
-      "key": { "displayName": "Touche", "purpose": "Touches du clavier dans l'aide uniquement." }
+      "title": {
+        "displayName": "title",
+        "purpose": "Titre du paquet et des fenêtres."
+      },
+      "card-word": {
+        "displayName": "card-word",
+        "purpose": "Le mot de la carte."
+      },
+      "button": {
+        "displayName": "button",
+        "purpose": "Boutons et segments, en majuscules."
+      },
+      "body": {
+        "displayName": "body",
+        "purpose": "Textes d'aide."
+      },
+      "label": {
+        "displayName": "label",
+        "purpose": "Pastilles de catégorie, FR / EN, tuiles."
+      }
     },
     "shadows": [
-      { "name": "rest", "value": "0 1px 2px rgba(22,22,34,.06), 0 10px 28px -10px rgba(22,22,34,.18)", "purpose": "Cartes et écran de fin." },
-      { "name": "lift", "value": "0 2px 4px rgba(22,22,34,.06), 0 22px 44px -14px rgba(22,22,34,.28)", "purpose": "Feuilles et dialogues." }
+      {
+        "name": "ledge-button",
+        "value": "0 4px 0 <couleur de bordure>",
+        "purpose": "Tranche des boutons, qui disparaît à l'appui."
+      },
+      {
+        "name": "ledge-card",
+        "value": "0 6px 0 var(--line)",
+        "purpose": "Tranche de la carte."
+      },
+      {
+        "name": "ledge-dialog",
+        "value": "0 8px 0 var(--line)",
+        "purpose": "Fenêtres sur ordinateur."
+      }
     ],
     "motion": [
-      { "name": "ease-standard", "value": "cubic-bezier(.2,.8,.2,1)", "purpose": "Transitions d'état, 150–300 ms." },
-      { "name": "card-flip", "value": "transform .5s cubic-bezier(.2,.75,.2,1)", "purpose": "Retournement de la carte." },
-      { "name": "snap-back", "value": "transform .32s cubic-bezier(.2,1.25,.4,1)", "purpose": "Retour de la carte quand le glissement ne suffit pas." },
-      { "name": "sheet", "value": "cubic-bezier(.32,.72,0,1) 500ms", "purpose": "Feuilles qui montent du bas sur téléphone." }
+      {
+        "name": "press",
+        "value": "transform .08s",
+        "purpose": "Bouton qui s'enfonce."
+      },
+      {
+        "name": "pop",
+        "value": "cubic-bezier(.3,1.5,.5,1)",
+        "purpose": "Apparitions, progression, flamme."
+      },
+      {
+        "name": "card-flip",
+        "value": "transform .55s cubic-bezier(.3,1.25,.45,1)",
+        "purpose": "Retournement avec léger rebond."
+      },
+      {
+        "name": "sheet",
+        "value": "cubic-bezier(.32,.72,0,1) 500ms",
+        "purpose": "Fenêtres qui montent du bas sur téléphone."
+      }
     ],
-    "breakpoints": [{ "name": "phone", "value": "560px" }]
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "560px"
+      }
+    ]
   },
   "components": [
-    { "name": "Bouton principal", "kind": "button", "refersTo": "button-primary", "description": "Retourner, Enregistrer, Valider.",
+    {
+      "name": "Bouton principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Retourner, Enregistrer, Valider.",
       "html": "<button class=\"ds-btn-primary\">Retourner</button>",
-      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 18px;border:0;border-radius:14px;background:#2b6be6;color:#fff;font:600 15px system-ui,sans-serif;cursor:pointer;transition:transform .16s cubic-bezier(.2,.8,.2,1),background-color .16s}.ds-btn-primary:hover{background:#2660cf}.ds-btn-primary:active{transform:scale(.97)}.ds-btn-primary:focus-visible{outline:2px solid #2b6be6;outline-offset:2px}" },
-    { "name": "Bouton secondaire", "kind": "button", "refersTo": "button-secondary", "description": "Précédente, Suivante, Coller.",
-      "html": "<button class=\"ds-btn\">Suivante</button>",
-      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 18px;border:0;border-radius:14px;background:#fff;color:#1c1c1f;box-shadow:0 0 0 1px #dcdce2 inset;font:600 15px system-ui,sans-serif;cursor:pointer}.ds-btn:hover{box-shadow:0 0 0 1px rgba(28,28,31,.22) inset}.ds-btn:active{transform:scale(.97)}.ds-btn:focus-visible{outline:2px solid #2b6be6;outline-offset:2px}" },
-    { "name": "Bouton Trouvé", "kind": "button", "refersTo": "button-found", "description": "Réponse juste en mode apprentissage ou maîtrise.",
-      "html": "<button class=\"ds-btn-found\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12.5l5 5L20 6.5\"/></svg>Trouvé</button>",
-      "css": ".ds-btn-found{display:inline-flex;align-items:center;gap:8px;height:50px;padding:0 18px;border:0;border-radius:14px;background:#e3f4ea;color:#1d8a4b;font:600 15px system-ui,sans-serif;cursor:pointer}.ds-btn-found:hover{background:#d0ecdb}.ds-btn-found:active{transform:scale(.97)}.ds-btn-found:focus-visible{outline:2px solid #2b6be6;outline-offset:2px}" },
-    { "name": "Contrôle segmenté", "kind": "nav", "refersTo": "segmented", "description": "Modes de révision et onglets.",
+      "css": ".ds-btn-primary{height:54px;padding:0 22px;border:2px solid #4f2fd1;border-radius:16px;background:#6e4bf5;color:#fff;font:800 15px Nunito,system-ui,sans-serif;letter-spacing:.03em;text-transform:uppercase;box-shadow:0 4px 0 #4f2fd1;cursor:pointer;transition:transform .08s,box-shadow .08s}.ds-btn-primary:hover{filter:brightness(1.05)}.ds-btn-primary:active{transform:translateY(4px);box-shadow:0 0 0 #4f2fd1}.ds-btn-primary:focus-visible{outline:3px solid #6e4bf5;outline-offset:3px}"
+    },
+    {
+      "name": "Bouton Trouvé",
+      "kind": "button",
+      "refersTo": "button-found",
+      "description": "Réponse juste.",
+      "html": "<button class=\"ds-btn-found\">Trouvé</button>",
+      "css": ".ds-btn-found{height:54px;padding:0 22px;border:2px solid #a6e6be;border-radius:16px;background:#e3f8ea;color:#158a43;font:800 15px Nunito,system-ui,sans-serif;text-transform:uppercase;box-shadow:0 4px 0 #a6e6be;cursor:pointer}.ds-btn-found:hover{filter:brightness(1.03)}.ds-btn-found:active{transform:translateY(4px);box-shadow:none}.ds-btn-found:focus-visible{outline:3px solid #6e4bf5;outline-offset:3px}"
+    },
+    {
+      "name": "Segment",
+      "kind": "nav",
+      "refersTo": "segment-on",
+      "description": "Modes de révision.",
       "html": "<div class=\"ds-seg\"><button class=\"on\">Libre</button><button>Apprentissage</button><button>Maîtrise</button></div>",
-      "css": ".ds-seg{display:flex;padding:2px;border-radius:11px;background:#e6e6eb;width:360px}.ds-seg button{flex:1;height:34px;border:0;border-radius:9px;background:transparent;color:#6b6b73;font:600 13px system-ui,sans-serif;cursor:pointer}.ds-seg button:hover{color:#1c1c1f}.ds-seg button.on{background:#fff;color:#1c1c1f;box-shadow:0 1px 3px rgba(0,0,0,.12)}.ds-seg button:focus-visible{outline:2px solid #2b6be6;outline-offset:1px}" },
-    { "name": "Pastille", "kind": "chip", "refersTo": "chip-on", "description": "Option activable (Réponse au clavier).",
+      "css": ".ds-seg{display:flex;gap:6px;width:380px}.ds-seg button{flex:1;height:42px;border:2px solid #e6e2ef;border-radius:14px;background:#fff;color:#7a7590;font:800 12px Nunito,system-ui,sans-serif;text-transform:uppercase;box-shadow:0 3px 0 #e6e2ef;cursor:pointer}.ds-seg button:hover{background:#f5f3fa}.ds-seg button:active{transform:translateY(3px);box-shadow:none}.ds-seg button.on{background:#efeaff;color:#5b37ea;border-color:#d4c8ff;box-shadow:0 3px 0 #d4c8ff}.ds-seg button:focus-visible{outline:3px solid #6e4bf5;outline-offset:2px}"
+    },
+    {
+      "name": "Carte",
+      "kind": "card",
+      "refersTo": "flashcard",
+      "description": "La flashcard à tranche.",
+      "html": "<div class=\"ds-card\"><span class=\"ds-tag\">Hacking</span><div class=\"ds-word\">espionner</div></div>",
+      "css": ".ds-card{position:relative;width:340px;height:210px;display:grid;place-items:center;border:2px solid #e6e2ef;border-radius:26px;background:#fff;box-shadow:0 6px 0 #e6e2ef}.ds-card:hover{border-color:#d4c8ff;box-shadow:0 6px 0 #d4c8ff}.ds-tag{position:absolute;top:16px;left:16px;padding:6px 11px;border-radius:10px;background:#efeaff;color:#6e4bf5;font:900 12px Nunito,sans-serif;letter-spacing:.04em;text-transform:uppercase}.ds-word{font:900 34px/1.18 Nunito,sans-serif;color:#2b2838}"
+    },
+    {
+      "name": "Pastille",
+      "kind": "chip",
+      "refersTo": "chip-on",
+      "description": "Option activable.",
       "html": "<button class=\"ds-chip on\">Réponse au clavier</button>",
-      "css": ".ds-chip{height:34px;padding:0 13px;border:0;border-radius:999px;background:#fff;color:#1c1c1f;box-shadow:0 0 0 1px #dcdce2 inset;font:500 13px system-ui,sans-serif;cursor:pointer}.ds-chip:hover{box-shadow:0 0 0 1px rgba(28,28,31,.22) inset}.ds-chip.on{background:#e7efff;color:#2259c8;box-shadow:0 0 0 1px rgba(43,107,230,.35) inset}.ds-chip:focus-visible{outline:2px solid #2b6be6;outline-offset:2px}" },
-    { "name": "Carte", "kind": "card", "refersTo": "flashcard", "description": "La flashcard, avec la pile du paquet dessous.",
-      "html": "<div class=\"ds-deck\"><div class=\"ds-card\"><span class=\"ds-tag\">Hacking</span><span class=\"ds-lang\">FR</span><div class=\"ds-word\">espionner</div></div></div>",
-      "css": ".ds-deck{position:relative;width:340px;height:220px;padding-bottom:14px;isolation:isolate}.ds-deck::before{content:\"\";position:absolute;inset:0 0 14px;border-radius:20px;background:#f8f8fa;box-shadow:0 1px 2px rgba(22,22,34,.06),0 10px 28px -10px rgba(22,22,34,.18);transform-origin:50% 100%;transform:translateY(7px) scale(.955)}.ds-card{position:relative;height:100%;display:grid;place-items:center;border-radius:20px;background:#fff;box-shadow:0 1px 2px rgba(22,22,34,.06),0 10px 28px -10px rgba(22,22,34,.18)}.ds-card:hover{box-shadow:0 2px 4px rgba(22,22,34,.06),0 22px 44px -14px rgba(22,22,34,.28)}.ds-tag{position:absolute;top:18px;left:20px;color:#6b6b73;font:500 13px system-ui,sans-serif}.ds-lang{position:absolute;top:14px;right:16px;padding:5px 9px;border-radius:7px;background:#f2f2f6;color:#6b6b73;font:700 11px system-ui,sans-serif;letter-spacing:.06em}.ds-word{font:600 32px/1.22 system-ui,sans-serif;letter-spacing:-.015em;color:#1c1c1f}" },
-    { "name": "Champ", "kind": "input", "refersTo": "field", "description": "Saisie dans les feuilles et réponse tapée.",
-      "html": "<input class=\"ds-field\" placeholder=\"Nom du paquet\">",
-      "css": ".ds-field{width:300px;height:46px;padding:0 14px;border:0;border-radius:12px;background:#f2f2f6;color:#1c1c1f;font:500 15px system-ui,sans-serif}.ds-field::placeholder{color:#6b6b73}.ds-field:hover{background:#ececf1}.ds-field:focus-visible,.ds-field:focus{outline:none;background:#fff;box-shadow:0 0 0 1.5px #2b6be6 inset,0 0 0 4px rgba(43,107,230,.16)}" }
+      "css": ".ds-chip{height:36px;padding:0 14px;border:2px solid #e6e2ef;border-radius:999px;background:#fff;color:#2b2838;font:800 13px Nunito,sans-serif;cursor:pointer}.ds-chip:hover{background:#f5f3fa}.ds-chip.on{background:#efeaff;color:#5b37ea;border-color:#d4c8ff}.ds-chip:focus-visible{outline:3px solid #6e4bf5;outline-offset:2px}"
+    },
+    {
+      "name": "Champ",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Saisie et réponse tapée.",
+      "html": "<input class=\"ds-field\" placeholder=\"Traduction en anglais…\">",
+      "css": ".ds-field{width:300px;height:52px;padding:0 18px;border:2px solid #e6e2ef;border-radius:16px;background:#f5f3fa;color:#2b2838;font:800 17px Nunito,sans-serif}.ds-field:hover{border-color:#d9d4e6}.ds-field:focus{outline:none;border-color:#6e4bf5;background:#fff}"
+    }
   ],
   "narrative": {
-    "northStar": "L'outil qu'on connaît déjà",
-    "overview": "Flashcards ressemble à ce qu'une appli de flashcards doit être : une carte, un geste, trois boutons. Le choix est assumé (« L'habituel », celui de l'utilisateur) : la main sait où tout se trouve avant même que l'œil ne remarque le style. L'ambition se joue dans la finition, au niveau de Things 3 : espacements justes, mouvements courts, chaque état soigné.\n\nRien ne doit faire scolaire ou austère, ni « appli tech » froide, ni chargé : ce sont les trois refus confirmés par l'utilisateur. La chaleur vient de la précision et du mouvement, jamais du décor.",
+    "northStar": "La révision qui se joue",
+    "overview": "Flashcards doit se reconnaître au premier coup d'œil. Réviser ressemble à une partie : des boutons épais qu'on enfonce comme des touches, une typo ronde et grasse, des couleurs franches, et une mascotte, une petite flashcard avec des yeux, qui réagit à ce que tu fais. C'est le genre des applis d'apprentissage ludiques, que l'utilisateur a demandé. L'identité reste propre : violet électrique, pas de hibou, pas de vert de marque.\n\nLa mascotte est l'emblème : elle est sur l'icône de l'appli, dans l'en-tête, sur l'écran de fin, et elle s'inquiète quand tu veux tout effacer. Le reste de l'écran reste un outil qu'on utilise au pouce : la carte au centre, trois boutons en bas.",
     "keyCharacteristics": [
-      "Police du téléphone (SF sur iPhone), une seule famille, aucune police téléchargée.",
-      "Un seul bleu pour agir ; le vert et le rouge réservés à trouvé / pas trouvé.",
-      "Cartes blanches à coins de 20 px, ombre courte et douce ; le paquet dépasse sous la carte.",
-      "Contrôles natifs : contrôle segmenté, pastilles, feuilles qui montent du bas.",
-      "Clair et sombre, qui suivent le téléphone ; un bouton permet de forcer l'un ou l'autre."
+      "Tout ce qu'on touche a une tranche (3 à 6 px) et s'enfonce quand on appuie.",
+      "Violet électrique pour agir ; vert et rouge en lavis pour trouvé / pas trouvé ; jaune pour la série et les notes.",
+      "Nunito de 700 à 900 ; majuscules espacées sur les boutons et les segments.",
+      "Une couleur par catégorie sur la pastille de la carte.",
+      "La mascotte change d'expression : contente, ravie, bof, inquiète, paniquée."
     ],
     "rules": [
-      { "name": "The One Blue Rule", "body": "Le bleu ne sert qu'à agir ou à montrer la sélection. Jamais en décor.", "section": "colors" },
-      { "name": "The Verdict Colors Rule", "body": "Le vert et le rouge ne veulent dire que trouvé / pas trouvé (et l'action destructive pour le rouge). Aucun autre usage.", "section": "colors" },
-      { "name": "The One Family Rule", "body": "Une seule famille partout. Pas de serif d'affichage, pas de police « de caractère ».", "section": "typography" },
-      { "name": "The Deck Rule", "body": "Sous la carte, deux cartes du paquet dépassent (7 px puis 14 px, plus étroites et plus proches du fond). Elles disparaissent quand il ne reste qu'une ou deux cartes.", "section": "elevation" }
+      {
+        "name": "The Violet Acts Rule",
+        "body": "Le violet plein ne sert qu'à l'action principale et à la progression. Un état sélectionné utilise le lavis violet, jamais le plein.",
+        "section": "colors"
+      },
+      {
+        "name": "The Verdict Colors Rule",
+        "body": "Le vert et le rouge ne veulent dire que trouvé / pas trouvé (et l'action d'effacer pour le rouge).",
+        "section": "colors"
+      },
+      {
+        "name": "The Chunky Type Rule",
+        "body": "Rien en dessous de 700. La légèreté vient des formes rondes, pas de la graisse.",
+        "section": "typography"
+      },
+      {
+        "name": "The Press Rule",
+        "body": "Tout ce qui a une tranche peut s'enfoncer, et seul ce qui s'enfonce a une tranche.",
+        "section": "elevation"
+      }
     ],
     "dos": [
-      "Do garder une seule famille de police, celle du système.",
-      "Do réserver le bleu #2b6be6 aux actions et à la sélection.",
-      "Do utiliser le vert et le rouge uniquement pour trouvé / pas trouvé (le rouge aussi pour effacer).",
-      "Do garder tous les gestes au pouce : cibles de 44 px au moins, et la rangée ✗ / Retourner / ✓ en bas.",
-      "Do limiter les transitions à 150–300 ms ; seul le retournement de carte va jusqu'à 0.5 s."
+      "Do donner une tranche à tout ce qu'on peut presser, et la faire disparaître à l'appui.",
+      "Do utiliser la mascotte aux moments qui comptent (fin, victoire, remise à zéro) et comme emblème.",
+      "Do garder Nunito à 700 et plus, et les boutons en majuscules espacées.",
+      "Do réserver le vert et le rouge à trouvé / pas trouvé.",
+      "Do garder tous les gestes au pouce : cibles de 44 px au moins."
     ],
     "donts": [
-      "Don't remettre un sélecteur de thèmes ou d'autres palettes : l'identité se décline seulement en clair et en sombre.",
-      "Don't ajouter de décor dans la carte (pointillés, textures, dégradés).",
-      "Don't utiliser de serif d'affichage ni de police « de personnalité ».",
-      "Don't dessiner des icônes avec des caractères Unicode ou des emoji : SVG en trait de 2 px.",
+      "Don't copier une autre appli : ni son personnage, ni sa couleur de marque, ni sa police.",
+      "Don't utiliser d'ombres floues pour la profondeur : seulement des tranches pleines.",
+      "Don't dessiner des icônes avec des emoji ou des caractères Unicode : SVG en trait de 2,6 px.",
+      "Don't remettre un sélecteur de thèmes : clair et sombre seulement.",
       "Don't mettre de sur-titre au-dessus d'un titre."
     ]
   }
