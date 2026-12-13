@@ -1,4 +1,4 @@
-# El Perfecto Flashcardo
+# El Flashcardo Perfecto
 
 Site statique (aucune compilation) : HTML + JS + polices en local, fonctionne hors ligne (PWA).
 

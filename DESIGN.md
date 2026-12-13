@@ -210,7 +210,7 @@ Formes rondes et épaisses : bordures de 2 px partout ; carte 26 px, fenêtre 24
 
 **Écran de fin.** Mascotte (ravie à 100 %, contente à partir de 50 %, bof en dessous), titre violet, trois tuiles Score / Trouvées / À revoir (bandeau de couleur et chiffre en 900). Liste maîtrisée : mascotte ravie, bras en l'air, et confettis.
 
-**Mascotte.** SVG dessiné : une flashcard blanche cernée d'encre, avec une carte violette derrière, des joues roses, des bras et des jambes. Elle est générée par `mascot(humeur)` dans `index.html` et apparaît sur les icônes de l'appli, dans le logo de l'en-tête, sur l'écran de fin et dans la remise à zéro. En sombre, ses membres passent en clair.
+**Mascotte.** SVG dessiné : une flashcard blanche cernée d’encre, à la mexicaine : sombrero de paille à bande rouge et zigzag vert, grosse moustache, serape rayé en bas de la carte, et maracas quand elle est ravie. Carte violette derrière, joues roses, bras et jambes. Elle est générée par `mascot(humeur)` dans `index.html` et apparaît sur les icônes de l'appli, dans le logo de l'en-tête, sur l'écran de fin et dans la remise à zéro. En sombre, ses membres passent en clair.
 
 **Champs.** Fond doux, bordure de 2 px, rayon de 16 px ; au focus, bordure violette et fond blanc.
 

@@ -1,7 +1,7 @@
 /* Service worker : permet d'utiliser l'application hors ligne.
    Tous les chemins sont relatifs : ça marche sous https://user.github.io/depot/.
    Le déploiement (GitHub Actions) remplace VERSION par le commit et versionne les adresses CSS/JS. */
-const VERSION = "v9";
+const VERSION = "v10";
 const CACHE = "flashcards-" + VERSION;
 const PRECACHE = [
   "./",

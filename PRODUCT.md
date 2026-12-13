@@ -39,7 +39,7 @@ Une appli de flashcards personnelle pour apprendre et retenir le contenu de ses 
 
 ## Brand Commitments
 
-Nom du site : « El Perfecto Flashcardo », affiché en titre fixe ; le nom du paquet en cours apparaît en sous-titre. Le nom court de l'appli installée est « Flashcardo ». Le site tutoie l'utilisateur (« Clique pour retourner », « Tu es sûr de vouloir tout perdre ? »).
+Nom du site : « El Flashcardo Perfecto », affiché en titre fixe ; le nom du paquet en cours apparaît en sous-titre. Le nom court de l'appli installée est « Flashcardo ». Le site tutoie l'utilisateur (« Clique pour retourner », « Tu es sûr de vouloir tout perdre ? »).
 
 ## Evidence on Hand
 

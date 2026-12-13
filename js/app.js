@@ -15,7 +15,7 @@ let mast=false,mCur=null;
 let deckInfo={title:EXAMPLE.title,n:EXAMPLE.cards.length,custom:false},curDeck=EXAMPLE;
 function setDeck(d,custom,persist){
  all=toCards(d);curDeck=d;deckInfo={title:d.title,n:d.cards.length,custom};
- $("dsub").textContent=d.title;document.title=d.title+" – El Perfecto Flashcardo";
+ $("dsub").textContent=d.title;document.title=d.title+" – El Flashcardo Perfecto";
  if(persist){try{custom?localStorage.setItem("customDeck",JSON.stringify({title:d.title,subtitle:d.subtitle||"",cards:cleanCards(d.cards)})):localStorage.removeItem("customDeck")}catch(e){}}
  cat="";buildCats();start()}
 let typing=false,checked=false,lastOK=false,noFuse=false;
