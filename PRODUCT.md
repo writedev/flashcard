@@ -34,7 +34,7 @@ Une appli de flashcards personnelle pour apprendre et retenir le contenu de ses 
   - **sans compte et gratuit** : toutes les données restent sur l'appareil (localStorage) ;
   - **interface en français** ;
   - pensé **d'abord pour le mobile** et le pouce.
-- **Technique** : site statique sans compilation (HTML + JS dans `index.html`), PWA. Le cache est versionné automatiquement par le workflow GitHub Actions.
+- **Technique** : site statique sans compilation (`index.html`, `css/style.css`, modules JS natifs dans `js/`), PWA. Le cache est versionné automatiquement par le workflow GitHub Actions.
 - **Ouvert / connu** : les étiquettes « FR » et « EN » des cartes et le texte « Français au recto · anglais au verso » sont écrits en dur. Ils ne conviennent pas aux autres langues ni aux autres matières, alors que le site doit les couvrir. La catégorie choisie n'est pas retenue au rechargement.
 
 ## Brand Commitments
