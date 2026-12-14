@@ -70,6 +70,7 @@ button:disabled{opacity:.45;cursor:default}
 header{width:var(--w);display:flex;align-items:center;gap:12px;margin-bottom:18px}
 .logo{flex:none;width:52px;height:56px;margin:-6px -4px -6px -6px}
 .logo .mascot{width:100%;height:100%;animation:none}
+.logo .mascot .shake,.logo .mascot .sfx{animation:none}
 header h1{flex:1}
 h1{margin:0;font:900 1.5rem/1.15 var(--font);letter-spacing:-.01em;min-width:0;text-wrap:balance}
 h1 small{display:block;margin-top:4px;font:700 .875rem/1.3 var(--font);color:var(--muted);letter-spacing:0}
@@ -190,7 +191,19 @@ h1 small{display:block;margin-top:4px;font:700 .875rem/1.3 var(--font);color:var
 
 /* ---------- mascotte ---------- */
 .mascot{display:block;width:132px;height:132px;margin:0 auto}
-.mascot .arm{transform-box:fill-box;transform-origin:50% 100%}
+/* il joue des maracas : chaque bras pivote à l'épaule, en décalé, avec des petits traits de « tchic » */
+.mascot .shake{transform-box:view-box}
+.mascot.joy,.mascot.happy,.mascot.meh{--sp:.42s}
+.mascot.joy{--sp:.26s}.mascot.meh{--sp:.9s}
+.mascot:is(.joy,.happy,.meh) .shake.l{animation:shakeL var(--sp) ease-in-out infinite alternate}
+.mascot:is(.joy,.happy,.meh) .shake.r{animation:shakeR var(--sp) ease-in-out infinite alternate;animation-delay:calc(var(--sp) * -1)}
+.mascot .sfx{opacity:0;animation:tchic calc(var(--sp) * 2) linear infinite}
+.mascot .r .sfx{animation-delay:calc(var(--sp) * -1)}
+.mascot.scared .shake{animation:shiver .12s linear infinite alternate}
+@keyframes shakeL{from{transform:rotate(7deg)}to{transform:rotate(-9deg)}}
+@keyframes shakeR{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
+@keyframes tchic{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
+@keyframes shiver{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
 :root[data-theme="dark"] .mascot .limb{stroke:#ece8f7}
 :root[data-theme="dark"] .mascot .foot{fill:#ece8f7;stroke:none}
 :root[data-theme="dark"] .mascot .hand{fill:#252134}
@@ -384,5 +397,5 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){
  .card,.bar i{transition:none}
- .result,.rz-body,dialog[open],.fb.good,.fb.bad,.combo.bump,.mascot.joy{animation:none}
+ .result,.rz-body,dialog[open],.fb.good,.fb.bad,.combo.bump,.mascot.joy,.mascot .shake,.mascot .sfx{animation:none}
 }

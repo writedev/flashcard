@@ -15,11 +15,20 @@ export function mascot(m){const K="#2b2838",V="#6e4bf5";
   +'<path d="M48 15c5 2 11 3 18 3s13-1 18-3v5c-5 2-11 3-18 3s-13-1-18-3z" fill="#e8344e"/>'
   +'<path d="M51 18.5l3-3 3 3 3-3 3 3 3-3 3 3 3-3 3 3 3-3 3 3" fill="none" stroke="#1fa463" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
  const serape='<rect x="36" y="93" width="60" height="3.5" fill="#e8344e"/><rect x="36" y="96.5" width="60" height="3" fill="#ffb020"/><rect x="36" y="99.5" width="60" height="3" fill="#1fa463"/><rect x="36" y="102.5" width="60" height="3" fill="#ff6b8b"/>';
- const up=m==="joy",face=m==="worry"||m==="scared";
- const arms=up?'<path class="arm limb" d="M32 74q-14-8-16-26" fill="none" stroke="'+K+'" stroke-width="4.5" stroke-linecap="round"/><path class="arm limb" d="M100 74q14-8 16-26" fill="none" stroke="'+K+'" stroke-width="4.5" stroke-linecap="round"/><path d="M16 46l-3-14M116 46l3-14" stroke="'+K+'" stroke-width="4" stroke-linecap="round"/><ellipse cx="11" cy="24" rx="7.5" ry="9.5" fill="#e8344e" stroke="'+K+'" stroke-width="4" transform="rotate(-12 11 24)"/><ellipse cx="121" cy="24" rx="7.5" ry="9.5" fill="#1fa463" stroke="'+K+'" stroke-width="4" transform="rotate(12 121 24)"/><path d="M6 23q5 3 10 0M116 23q5 3 10 0" fill="none" stroke="#ffb020" stroke-width="2.5" stroke-linecap="round"/><circle class="limb hand" cx="16" cy="45" r="5.5" fill="#fff" stroke="'+K+'" stroke-width="4"/><circle class="limb hand" cx="116" cy="45" r="5.5" fill="#fff" stroke="'+K+'" stroke-width="4"/>'
-  :face?'<path class="limb" d="M32 80q-8 6-6 16" fill="none" stroke="'+K+'" stroke-width="4.5" stroke-linecap="round"/><path class="limb" d="M100 80q8 6 6 16" fill="none" stroke="'+K+'" stroke-width="4.5" stroke-linecap="round"/><circle class="limb hand" cx="26" cy="99" r="5.5" fill="#fff" stroke="'+K+'" stroke-width="4"/><circle class="limb hand" cx="106" cy="99" r="5.5" fill="#fff" stroke="'+K+'" stroke-width="4"/>'
-  :'<path class="limb" d="M32 82q-12 6-14 18" fill="none" stroke="'+K+'" stroke-width="4.5" stroke-linecap="round"/><path class="limb" d="M100 82q12 6 14 18" fill="none" stroke="'+K+'" stroke-width="4.5" stroke-linecap="round"/><circle class="limb hand" cx="18" cy="102" r="5.5" fill="#fff" stroke="'+K+'" stroke-width="4"/><circle class="limb hand" cx="114" cy="102" r="5.5" fill="#fff" stroke="'+K+'" stroke-width="4"/>';
- return '<svg class="mascot'+(up?" joy":"")+'" viewBox="0 -14 132 154" aria-hidden="true"><ellipse cx="66" cy="132" rx="34" ry="5.5" fill="#17141f" opacity=".13"/>'
+ const up=m==="joy",face=m==="worry"||m==="scared",play=!face;
+ /* un bras = épaule (sx,sy) → main (hx,hy), maraca tenue de la main jusqu'à sa tête (mx,my) ; side l/r pour l'animation */
+ const S='" fill="none" stroke="'+K+'" stroke-width="4.5" stroke-linecap="round"/>';
+ const arm=(side,sx,sy,q,hx,hy,mx,my,rot,col)=>'<g class="shake '+side+'" style="transform-origin:'+sx+'px '+sy+'px">'
+  +'<path class="limb" d="M'+sx+' '+sy+'Q'+q+' '+hx+' '+hy+S
+  +'<path d="M'+hx+' '+hy+'L'+mx+' '+my+'" class="limb" stroke="'+K+'" stroke-width="4" stroke-linecap="round"/>'
+  +'<g transform="rotate('+rot+' '+mx+' '+my+')"><ellipse cx="'+mx+'" cy="'+my+'" class="limb" rx="7.5" ry="9.5" fill="'+col+'" stroke="'+K+'" stroke-width="4"/>'
+  +'<path d="M'+(mx-5)+' '+(my-1)+'q5 3 10 0" fill="none" stroke="#ffb020" stroke-width="2.5" stroke-linecap="round"/></g>'
+  +(play?'<path class="sfx" d="M'+(mx-7)+' '+(my-13)+'l-3 -4M'+mx+' '+(my-15)+'v-5M'+(mx+7)+' '+(my-13)+'l3 -4" stroke="#ffb020" stroke-width="3" stroke-linecap="round"/>':"")
+  +'<circle class="limb hand" cx="'+hx+'" cy="'+hy+'" r="5.5" fill="#fff" stroke="'+K+'" stroke-width="4"/></g>';
+ const arms=up?arm("l",32,74,"18 66",16,45,11,24,-12,"#e8344e")+arm("r",100,74,"114 66",116,45,121,24,12,"#1fa463")
+  :face?arm("l",32,80,"24 86",26,99,21,117,20,"#e8344e")+arm("r",100,80,"108 86",106,99,111,117,-20,"#1fa463")
+  :arm("l",32,82,"18 82",17,66,12,46,-14,"#e8344e")+arm("r",100,82,"114 82",115,66,120,46,14,"#1fa463");
+ return '<svg class="mascot '+m+'" viewBox="0 -14 132 154" aria-hidden="true"><ellipse cx="66" cy="132" rx="34" ry="5.5" fill="#17141f" opacity=".13"/>'
   +'<g transform="rotate(-6 66 70)"><rect x="40" y="10" width="62" height="88" rx="14" fill="'+V+'" transform="rotate(13 70 54)"/>'
   +'<path class="limb" d="M58 116l-2 10M76 116l2 10" stroke="'+K+'" stroke-width="4.5" stroke-linecap="round"/><ellipse class="limb foot" cx="54" cy="127" rx="7" ry="4" fill="'+K+'"/><ellipse class="limb foot" cx="80" cy="127" rx="7" ry="4" fill="'+K+'"/>'
   +'<rect x="32" y="26" width="68" height="92" rx="16" fill="#d8d0f2" stroke="'+K+'" stroke-width="4"/><rect x="32" y="20" width="68" height="90" rx="16" fill="#fff" stroke="'+K+'" stroke-width="4"/>'
