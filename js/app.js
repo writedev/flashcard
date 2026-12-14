@@ -1,5 +1,5 @@
 /* Point d'entrée : session de révision (libre, apprentissage, maîtrise), glisser, clavier. */
-import {$,esc,pref,RM,mix} from "./dom.js";
+import {$,esc,pref,RM,mix,shut} from "./dom.js";
 import {ic} from "./icons.js";
 import {mascot} from "./mascot.js";
 import {confetti} from "./confetti.js";
@@ -26,6 +26,7 @@ function check(){const raw=$("ans").value;if(!canon(raw))return;
  $("ans").className=g.ok?"good":"bad";$("ans").readOnly=true;
  $("fb").className="fb "+(g.ok?"good":"bad");
  $("fb").textContent=!g.ok?"Pas tout à fait : "+deck[i].en:g.n?"Correct ("+g.n+" réponses valides) · toutes : "+deck[i].en:g.typo?"Correct, à une faute près : "+deck[i].en:"Correct !";
+ if(!g.ok&&!RM())$("ans").animate([{transform:"none"},{transform:"translateX(-9px)"},{transform:"translateX(7px)"},{transform:"translateX(-4px)"},{transform:"translateX(2px)"},{transform:"none"}],{duration:360,easing:"ease-out"});
  card.classList.add("flip");$("ok").innerHTML=ic("right")+"Suivante"}
 function proceed(){step(learn||mast?(lastOK?1:-1):-1)}
 const mNext=()=>mCur=M.pick(pool(),mCur);
@@ -55,9 +56,10 @@ function rzStep(n){dlgR.dataset.step=n;const b=$("rzBody");b.style.animation="no
   $("rzP").textContent="C'est définitif : chaque carte repart au niveau 0.";
   $("rzNo").textContent="Non, je garde";$("rzYes").textContent="Oui, effacer"}
  $("rzNo").focus()}
-$("rzNo").onclick=()=>dlgR.close();
-$("rzYes").onclick=()=>{if(dlgR.dataset.step==="1")rzStep(2);else{dlgR.close();mReset()}};
-let hist=[],deck=[],i=0,found=0,missed=[],learn=false,drag=null,busy=false,combo=0,cats=[];
+$("rzNo").onclick=()=>shut(dlgR);
+dlgR.addEventListener("cancel",e=>{e.preventDefault();shut(dlgR)});
+$("rzYes").onclick=()=>{if(dlgR.dataset.step==="1")rzStep(2);else{shut(dlgR);mReset()}};
+let bumpSc="",hist=[],deck=[],i=0,found=0,missed=[],learn=false,drag=null,busy=false,combo=0,cats=[];
 const card=$("card"),scene=$("scene"),stamp=$("stamp"),root=document.documentElement;
 let cat="";
 const pool=()=>cat?all.filter(c=>c.c===cat):all;
@@ -80,6 +82,7 @@ function show(){const d=deck[i];card.style.transition="none";card.classList.remo
  $("count").textContent="Carte "+(i+1)+" / "+deck.length;
  $("bar").style.width=((learn?i:i+1)/deck.length*100)+"%";
  $("score").innerHTML=mast?"":learn?'<span class="ko" title="Pas trouvées">'+ic("x")+missed.length+'</span><span class="ok" title="Trouvées">'+ic("check")+found+'</span>':"";
+ if(bumpSc){const b=$("score").querySelector("."+bumpSc);if(b)b.classList.add("bump");bumpSc=""}
  $("deck").dataset.left=mast?3:learn?Math.min(deck.length-i,3):Math.min(deck.length,3);
  $("undo").disabled=$("undoF").disabled=!hist.length;
  if(mast)mHud();
@@ -88,18 +91,28 @@ function show(){const d=deck[i];card.style.transition="none";card.classList.remo
  $("bL").innerHTML=ic(jg?"x":"left")+'<span class="lbl">'+lt+'</span>';$("bL").setAttribute("aria-label",lt);$("bL").className=jg?"neg":"";
  $("bR").innerHTML=ic(jg?"check":"right")+'<span class="lbl">'+rt+'</span>';$("bR").setAttribute("aria-label",rt);$("bR").className=jg?"pos":""}
 function undo(){if(busy||!hist.length)return;const h=hist.pop();i=h.i;found=h.found;missed=h.missed;combo=h.combo||0;if(h.m){M.restore(h.m);mCur=h.cur;deck=[mCur];i=0;$("result").classList.remove("win");$("again").innerHTML=ic("redo")+"Recommencer"}
- $("result").hidden=true;document.body.classList.remove("done");scene.style.display="";$("flip").disabled=false;reset();show()}
+ $("result").hidden=true;document.body.classList.remove("done");scene.style.display="";$("flip").disabled=false;reset();show();
+ /* la carte revient du côté où elle était partie */
+ if(!RM()&&h.dir)scene.animate([{opacity:0,transform:"translateX("+h.dir*Math.min(innerWidth*.6,420)+"px) rotate("+h.dir*14+"deg)"},{opacity:1,transform:"none"}],{duration:340,easing:"cubic-bezier(.16,1,.3,1)"})}
 function flip(){card.classList.toggle("flip")}
 function reset(){scene.style.transition="none";scene.style.transform="";scene.style.opacity=1;stamp.style.opacity=0;scene.style.removeProperty("--tint")}
 /* la carte part dans la direction du geste, à la vitesse du doigt (v en px/ms), puis la suivante monte de la pile */
-function step(dir,v){if(busy)return;busy=true;
- const sp=Math.max(Math.abs(v||0),1.6),dist=Math.max(innerWidth,700),ms=RM()?120:Math.round(Math.min(Math.max(dist/sp,170),300));
+function step(dir,v){if(busy)return;busy=true;scene.getAnimations().forEach(a=>a.cancel());
+ /* verdict aux boutons, au clavier ou après réponse tapée : même tampon qu'au glisser, la carte penche de son côté avant de partir */
+ if((learn||mast)&&v===undefined){const R=dir>0;stamp.className="stamp "+(R?"ok":"ko");stamp.textContent=R?"Trouvé":"Pas trouvé";stamp.style.opacity=1;scene.style.setProperty("--tint",R?"var(--ok)":"var(--ko)");
+  if(!RM())stamp.animate([{transform:"translateX(-50%) rotate(-4deg) scale(.6)",opacity:0},{transform:"translateX(-50%) rotate(-4deg) scale(1.08)",opacity:1,offset:.6},{transform:"translateX(-50%) rotate(-4deg)",opacity:1}],{duration:200,easing:"ease-out"});
+  scene.style.transition="transform 110ms cubic-bezier(.2,.8,.2,1)";if(!RM())scene.style.transform="translateX("+dir*16+"px) rotate("+dir*3+"deg)";
+  setTimeout(()=>fly(dir,v),RM()?220:110);return}
+ fly(dir,v)}
+function fly(dir,v){const sp=Math.max(Math.abs(v||0),1.6),dist=Math.max(innerWidth,700),ms=RM()?120:Math.round(Math.min(Math.max(dist/sp,170),300));
  scene.style.transition="transform "+ms+"ms cubic-bezier(.3,.6,.4,1),opacity "+ms+"ms ease-in";
  scene.style.transform=RM()?"none":"translateX("+dir*dist+"px) rotate("+dir*18+"deg)";scene.style.opacity=0;
  setTimeout(()=>{apply(dir);reset();busy=false;
-  if(scene.style.display!=="none"&&!RM())scene.animate([{opacity:.6,transform:"translateY(7px) scale(.955)"},{opacity:1,transform:"none"}],{duration:260,easing:"cubic-bezier(.2,.8,.2,1)"})},ms)}
+  if(scene.style.display!=="none")deal()},ms)}
+/* la carte suivante monte de la pile */
+function deal(){if(!RM())scene.animate([{opacity:.6,transform:"translateY(7px) scale(.955)"},{opacity:1,transform:"none"}],{duration:260,easing:"cubic-bezier(.2,.8,.2,1)"})}
 function apply(dir){
- hist.push({i,found,missed:missed.slice(),m:mast?M.snapshot():null,cur:mCur,combo});
+ hist.push({i,found,missed:missed.slice(),m:mast?M.snapshot():null,cur:mCur,combo,dir});bumpSc=learn?(dir>0?"ok":"ko"):"";
  if(learn||mast){combo=dir>0?combo+1:0;if(dir>0&&combo>=2){const el=$("combo");el.classList.remove("bump");void el.offsetWidth;el.classList.add("bump")}}
  if(mast){M.answer(mCur,dir>0);if(M.pct(pool())===100){mWin(true);return}deck=[mNext()];i=0}
  else if(learn){if(dir>0)found++;else missed.push(deck[i]);i++;if(i>=deck.length){finish();return}}
@@ -111,15 +124,19 @@ function finish(){scene.style.display="none";$("ansRow").hidden=true;$("fb").tex
  const pc=Math.round(found/deck.length*100);
  $("rt").textContent=pc===100?"Parfait, aucune erreur !":pc>=80?"Très bien !":pc>=50?"Bon travail, continue":"Courage, on recommence ?";
  $("rp").textContent=found+" trouvée"+(found>1?"s":"")+" · "+missed.length+" à revoir";
- $("rs").textContent=pc+" %";$("rn").textContent=found;$("rk").textContent=missed.length;$("rMascot").innerHTML=mascot(pc===100?"joy":pc>=50?"happy":"meh");
+ count($("rs"),pc," %");count($("rn"),found);count($("rk"),missed.length);$("rMascot").innerHTML=mascot(pc===100?"joy":pc>=50?"happy":"meh");
  $("rm").innerHTML='<ul class="miss">'+missed.map(m=>"<li><b>"+esc(m.fr)+"</b><span>"+esc(m.en)+"</span></li>").join("")+"</ul>";
  $("rm").hidden=missed.length>6;
  $("showMiss").innerHTML=ic("eye")+($("rm").hidden?"Voir les "+missed.length+" cartes à revoir":"Masquer la liste");$("redo").innerHTML=ic("redo")+"Refaire les ratées";
  $("showMiss").style.display=$("redo").style.display=missed.length?"":"none";
  document.body.classList.add("done");$("result").hidden=false;$("result").scrollIntoView({block:"nearest"});$("again").focus({preventScroll:true});
  if(pc===100)confetti()}
+/* les chiffres de fin montent jusqu'à leur valeur, au rythme de l'arrivée des tuiles */
+function count(el,to,suf=""){const tk=el._tk=(el._tk||0)+1;el.textContent=(RM()||!to?to:0)+suf;if(RM()||!to)return;
+ const t0=performance.now()+180,d=Math.min(400+to*12,900);
+ (function f(now){if(el._tk!==tk)return;const k=Math.min(Math.max((now-t0)/d,0),1);el.textContent=Math.round(to*(1-Math.pow(1-k,3)))+suf;if(k<1)requestAnimationFrame(f)})(t0)}
 /* glisser : 1:1 sous le doigt, puis décision à la distance OU à la vitesse */
-scene.addEventListener("pointerdown",e=>{if(busy||e.button>0)return;const sb=e.target.closest&&e.target.closest(".fit");if(sb&&e.pointerType==="mouse"&&e.clientX>sb.getBoundingClientRect().left+sb.clientWidth)return;drag={x:e.clientX,dx:0,t:e.timeStamp,px:e.clientX,v:0};scene.setPointerCapture(e.pointerId);scene.style.transition="none"});
+scene.addEventListener("pointerdown",e=>{if(busy||e.button>0)return;const sb=e.target.closest&&e.target.closest(".fit");if(sb&&e.pointerType==="mouse"&&e.clientX>sb.getBoundingClientRect().left+sb.clientWidth)return;scene.getAnimations().forEach(a=>a.cancel());drag={x:e.clientX,dx:0,t:e.timeStamp,px:e.clientX,v:0};scene.setPointerCapture(e.pointerId);scene.style.transition="none"});
 scene.addEventListener("pointermove",e=>{if(!drag)return;const dx=drag.dx=e.clientX-drag.x,dt=e.timeStamp-drag.t;
  if(dt>0){drag.v=.8*((e.clientX-drag.px)/dt)+.2*drag.v;drag.px=e.clientX;drag.t=e.timeStamp}
  scene.style.transform="translateX("+dx+"px) rotate("+dx/28+"deg)";
@@ -132,11 +149,13 @@ function release(e){if(!drag)return;const dx=drag.dx,v=e&&e.timeStamp-drag.t>90?
  else{if(Math.abs(dx)<6&&(!e||e.type==="pointerup"))flip();
   scene.style.transition=RM()?"transform .12s":"transform .32s cubic-bezier(.2,1.25,.4,1)";scene.style.transform="";stamp.style.opacity=0;scene.style.removeProperty("--tint")}}
 scene.addEventListener("pointerup",release);scene.addEventListener("pointercancel",release);
-$("flip").onclick=flip;$("bL").onclick=()=>step(-1);$("bR").onclick=()=>step(1);$("shuf").onclick=()=>{if(mast){rzStep(1);dlgR.showModal();rzStep(1);return}if(learn&&i>0&&!confirm("Mélanger recommence la série : ta progression ("+i+" / "+deck.length+") sera perdue. Continuer ?"))return;start()};
-$("again").onclick=()=>{if(mast&&$("result").classList.contains("win"))mReset();else start()};$("showMiss").onclick=()=>{$("rm").hidden=!$("rm").hidden;$("showMiss").innerHTML=ic("eye")+missLbl()};$("redo").onclick=()=>start(missed);
+$("flip").onclick=flip;$("bL").onclick=()=>step(-1);$("bR").onclick=()=>step(1);$("shuf").onclick=()=>{if(mast){rzStep(1);dlgR.showModal();rzStep(1);return}if(learn&&i>0&&!confirm("Mélanger recommence la série : ta progression ("+i+" / "+deck.length+") sera perdue. Continuer ?"))return;start();
+ /* on bat les cartes : la carte du dessus part de côté, puis se repose */
+ if(!RM())scene.animate([{transform:"none"},{transform:"translateX(-22px) rotate(-5deg)",offset:.3},{transform:"translateX(16px) rotate(4deg)",offset:.65},{transform:"none"}],{duration:420,easing:"cubic-bezier(.3,.7,.4,1)"})};
+$("again").onclick=()=>{if(mast&&$("result").classList.contains("win"))mReset();else start()};$("showMiss").onclick=()=>{$("rm").hidden=!$("rm").hidden;$("showMiss").innerHTML=ic("eye")+missLbl()};$("redo").onclick=()=>{start(missed);deal()};
 /* modes : libre / apprentissage / maîtrise (contrôle segmenté, exclusifs) */
-document.querySelectorAll('input[name="mode"]').forEach(r=>r.onchange=e=>{const m=e.target.value;learn=m==="learn";mast=m==="mast";pref("learn",learn?"1":"0");pref("mast",mast?"1":"0");start()});
-$("cat").onchange=e=>{cat=e.target.value;start()};
+document.querySelectorAll('input[name="mode"]').forEach(r=>r.onchange=e=>{const m=e.target.value;learn=m==="learn";mast=m==="mast";pref("learn",learn?"1":"0");pref("mast",mast?"1":"0");start();deal()});
+$("cat").onchange=e=>{cat=e.target.value;start();deal()};
 $("ok").onclick=()=>checked?proceed():check();
 $("typing").onchange=e=>{typing=e.target.checked;pref("typing",typing?"1":"0");$("rowFuse").style.display=typing?"flex":"none";resetAns()};
 $("noFuse").onchange=e=>{noFuse=e.target.checked;pref("noFuse",noFuse?"1":"0")};

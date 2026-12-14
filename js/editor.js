@@ -1,5 +1,5 @@
 /* --- mes flashcards : éditeur de cartes + import --- */
-import {$,esc} from "./dom.js";
+import {$,esc,shut} from "./dom.js";
 import {ic} from "./icons.js";
 import {EXAMPLE} from "./example.js";
 import {checkDeck,parseAny,fmt,cleanCards} from "./deck.js";
@@ -33,7 +33,7 @@ function addCard(after){const k=after==null?draft.length:after+1;
 function setTab(t){const ed=t==="ed";$("tabEd").setAttribute("aria-selected",ed);$("tabImp").setAttribute("aria-selected",!ed);
  $("paneEd").hidden=!ed;$("paneImp").hidden=ed}
 function openDlg(){loadDraft();setStat("edStatus","");setStat("impStatus","");setTab("ed");dlg.showModal();$("dlg").querySelector(".dl-in").scrollTop=0}
-function closeDlg(){if(dirty&&!confirm("Tu as des modifications non enregistrées. Fermer quand même ?"))return false;dirty=false;dlg.close();return true}
+function closeDlg(){if(dirty&&!confirm("Tu as des modifications non enregistrées. Fermer quand même ?"))return false;dirty=false;shut(dlg);return true}
 $("edList").addEventListener("input",e=>{const r=e.target.closest(".ed-row");if(!r)return;
  const c=draft[+r.dataset.i];c[e.target.dataset.k]=e.target.value;dirty=true;r.classList.remove("bad");
  if(e.target.dataset.k==="category"||e.target.dataset.k==="note")r.querySelector(".ed-more").classList.toggle("on",!!(c.category||c.note));
@@ -52,7 +52,7 @@ $("edSave").onclick=()=>{const rows=[...$("edList").children];let first=null,nba
  if(nbad){setStat("edStatus",nbad+" carte"+(nbad>1?"s incomplètes":" incomplète")+" : remplis le français et l'anglais, ou supprime-la.","bad");first.scrollIntoView({block:"center"});first.querySelector(first.querySelector(".ed-fr").value.trim()?".ed-en":".ed-fr").focus();return}
  const cards=draft.filter(c=>c.fr.trim()&&c.en.trim());
  if(!cards.length){setStat("edStatus","Ajoute au moins une carte.","bad");return}
- prevDeck=app.deck();app.setDeck(checkDeck({title:$("edTitle").value.trim()||"Mes flashcards",subtitle:app.deck().subtitle,cards}),true,true);dirty=false;dlg.close()};
+ prevDeck=app.deck();app.setDeck(checkDeck({title:$("edTitle").value.trim()||"Mes flashcards",subtitle:app.deck().subtitle,cards}),true,true);dirty=false;shut(dlg)};
 $("edNew").innerHTML=ic("plus")+"Nouveau";$("edNew").onclick=()=>{if((draft.length||dirty)&&!confirm("Commencer un paquet vide ? Le paquet actuel sera remplacé quand tu enregistreras."))return;
  draft=[{fr:"",en:"",category:"",note:""}];$("edTitle").value="";dirty=true;renderEd();$("edTitle").focus()};
 $("edCopy").innerHTML=ic("copy")+"Copier (JSON)";$("edCopy").title="Copier le paquet au format JSON pour le partager ou le sauvegarder";

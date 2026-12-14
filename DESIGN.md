@@ -214,6 +214,16 @@ Formes rondes et épaisses : bordures de 2 px partout ; carte 26 px, fenêtre 24
 
 **Champs.** Fond doux, bordure de 2 px, rayon de 16 px ; au focus, bordure violette et fond blanc.
 
+## Motion
+
+Le mouvement montre la cause et l'effet, jamais pour décorer.
+- **Verdict** : au glisser, aux boutons, au clavier ou après une réponse tapée, la carte prend le tampon TROUVÉ / PAS TROUVÉ et sa teinte, penche 110 ms de son côté, puis part. La suivante monte de la pile.
+- **Annuler** : la carte revient du côté où elle était partie.
+- **Retours** : la réponse fausse secoue le champ ; les compteurs ✓ / ✗ et la flamme rebondissent quand ils changent ; Mélanger bat la carte.
+- **Fin** : les tuiles arrivent l'une après l'autre et leurs chiffres montent.
+- **Fenêtres** : elles sortent plus vite qu'elles n'entrent (la feuille redescend sur téléphone).
+- **Moins d'animations** : rien ne bouge, mais les tampons, teintes et fondus restent. Toute animation de la carte s'interrompt dès qu'on la reprend au doigt.
+
 ## Do's and Don'ts
 
 ### Do:
