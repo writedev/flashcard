@@ -111,13 +111,13 @@ function finish(){scene.style.display="none";$("ansRow").hidden=true;$("fb").tex
  const pc=Math.round(found/deck.length*100);
  $("rt").textContent=pc===100?"Parfait, aucune erreur !":pc>=80?"Très bien !":pc>=50?"Bon travail, continue":"Courage, on recommence ?";
  $("rp").textContent=found+" trouvée"+(found>1?"s":"")+" · "+missed.length+" à revoir";
- $("rs").textContent=pc+" %";$("rn").textContent=found;$("rk").textContent=missed.length;$("rMascot").innerHTML=mascot("joy");
+ $("rs").textContent=pc+" %";$("rn").textContent=found;$("rk").textContent=missed.length;$("rMascot").innerHTML=mascot(pc===100?"joy":pc>=50?"happy":"meh");
  $("rm").innerHTML='<ul class="miss">'+missed.map(m=>"<li><b>"+esc(m.fr)+"</b><span>"+esc(m.en)+"</span></li>").join("")+"</ul>";
  $("rm").hidden=missed.length>6;
  $("showMiss").innerHTML=ic("eye")+($("rm").hidden?"Voir les "+missed.length+" cartes à revoir":"Masquer la liste");$("redo").innerHTML=ic("redo")+"Refaire les ratées";
  $("showMiss").style.display=$("redo").style.display=missed.length?"":"none";
  document.body.classList.add("done");$("result").hidden=false;$("result").scrollIntoView({block:"nearest"});$("again").focus({preventScroll:true});
- confetti()}
+ if(pc===100)confetti()}
 /* glisser : 1:1 sous le doigt, puis décision à la distance OU à la vitesse */
 scene.addEventListener("pointerdown",e=>{if(busy||e.button>0)return;const sb=e.target.closest&&e.target.closest(".fit");if(sb&&e.pointerType==="mouse"&&e.clientX>sb.getBoundingClientRect().left+sb.clientWidth)return;drag={x:e.clientX,dx:0,t:e.timeStamp,px:e.clientX,v:0};scene.setPointerCapture(e.pointerId);scene.style.transition="none"});
 scene.addEventListener("pointermove",e=>{if(!drag)return;const dx=drag.dx=e.clientX-drag.x,dt=e.timeStamp-drag.t;
