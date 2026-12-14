@@ -34,7 +34,9 @@
 :root{--c0:#6844f5;--c0s:#efeaff;--c1:#ba470a;--c1s:#fff0e6;--c2:#097491;--c2s:#e2f6fc;--c3:#c3275e;--c3s:#ffe8f0;--c4:#45780e;--c4s:#ecf8dc;--c5:#966319;--c5s:#fff6dc}
 :root[data-theme="dark"]{--c0:#a48cff;--c0s:#2c2350;--c1:#ff9a52;--c1s:#3a2414;--c2:#52cbee;--c2s:#11303a;--c3:#ff7aa8;--c3s:#3b1a28;--c4:#9ad94f;--c4s:#22331a;--c5:#ffcb5c;--c5s:#3a2e12}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c0:#a48cff;--c0s:#2c2350;--c1:#ff9a52;--c1s:#3a2414;--c2:#52cbee;--c2s:#11303a;--c3:#ff7aa8;--c3s:#3b1a28;--c4:#9ad94f;--c4s:#22331a;--c5:#ffcb5c;--c5s:#3a2e12}}
-*{box-sizing:border-box}
+/* touch-action:manipulation partout : pas de zoom au double-tap (deux taps rapides sur un bouton, retourner la carte, « c’est bon »… zoomaient la page) ;
+   sur chaque élément car body (overflow-x:hidden) est un conteneur de défilement qui couperait l’héritage depuis html. Le pincement pour zoomer reste possible. */
+*{box-sizing:border-box;touch-action:manipulation}
 html{height:100%;overflow-x:hidden;background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scroll-padding-top:env(safe-area-inset-top,0px)}
 html,body{scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
 ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:transparent}
